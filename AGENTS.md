@@ -36,7 +36,7 @@ workflow (`.github/workflows/pages.yml`) builds on every push to `main`; the sit
   Preview the whole site as Pages serves it with `python -m http.server 8000` at the root, then open
   <http://localhost:8000/syrmos/> or <http://localhost:8000/graphos/>.
 - **graphos's version:** nothing here names one, and nothing changes here when graphos releases. The page reads graphos's latest
-  GitHub release in the browser as it opens (`graphos-site/src/latest.ts`, kept an hour) for the version line and "Latest";
+  GitHub release in the browser each time it opens (`graphos-site/src/latest.ts`) for the version line and "Latest";
   until it answers, and in the built HTML, the plain pages, `llms.txt` and the link preview, it says "the latest release" and
   links to it. The statuses speak of graphos's latest release, so a use case that a release changes is updated here.
 - **Their addresses:** `/syrmos/` and `/graphos/` are the animated app (`#/use-cases/<use case>/<step>`, `#/how`; graphos's
