@@ -1,5 +1,4 @@
 import type { UiShot } from "../types";
-import { VERSION } from "../version";
 
 // The rest of the graphos page (docs/index.html on graphos main, release 0.16.0), on the landing page here: In 30 seconds, At a
 // glance, Benchmarks, the web UI, Get started and the documentation. The words are the page's own; two lines are made exact
@@ -38,7 +37,8 @@ export const summary: { k: string; v: string }[] = [
   },
 ];
 
-export const latestAt = (v: string) => `[${v}](https://github.com/pomentum/graphos/releases/latest)`;
+/** graphos's latest release, read live as the page opens (src/latest.ts); until then, and in the built pages, a link to it */
+export const latestAt = (v: string | null) => `[${v ?? "the latest release"}](https://github.com/pomentum/graphos/releases/latest)`;
 
 export const glance: { k: string; v: string }[] = [
   { k: "Storage", v: "PostgreSQL 18 with Apache AGE 1.8; each tenant is its own AGE graph" },
@@ -48,8 +48,8 @@ export const glance: { k: string; v: string }[] = [
   { k: "Clients", v: "An async, typed Python client; an optional web UI; plain HTTP" },
   { k: "Images", v: "`ghcr.io/pomentum/graphos-api` and `graphos-ui`, amd64 and arm64" },
   { k: "Licence", v: "Apache-2.0; community detection, an optional extra, uses a GPL library ([which installs have it](#/how/faq-licence))" },
-  // the app shows the latest release, read from GitHub as the page opens (src/latest.ts); this is the one it was built with
-  { k: "Latest", v: `[${VERSION}](https://github.com/pomentum/graphos/releases/latest)` },
+  // the app shows the latest release's number, read from GitHub as the page opens (src/latest.ts); the built pages link to it
+  { k: "Latest", v: latestAt(null) },
   { k: "Agents", v: "An MCP endpoint, `/mcp`: 22 read tools on the API's tokens and grants" },
 ];
 
