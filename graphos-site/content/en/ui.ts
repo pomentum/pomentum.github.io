@@ -1,4 +1,3 @@
-import { VERSION } from "../version";
 import type { UiShot, Kind, PartId, Status, Tag } from "../types";
 
 // Every fact here is graphos's own, from the main branch of pomentum/graphos (release 0.16.0): its page (docs/index.html), the
@@ -22,9 +21,8 @@ export const ui = {
     title: "A multi-tenant property-graph service. PostgreSQL and Apache AGE behind a typed HTTP API.",
     lede: "Step through real situations and see what graphos does in each: who reaches the graph, how data gets in and stays right, and what you can compute and read from it.",
     explore: "Explore use cases",
-    eyebrow: `Use cases · version ${VERSION}`,
-    /** the same line with graphos's latest release, read live (src/latest.ts) */
-    eyebrowAt: (v: string) => `Use cases · version ${v}`,
+    /** with graphos's latest release, read live as the page opens (src/latest.ts); until then, and in the built HTML, none */
+    eyebrowAt: (v: string | null) => (v ? `Use cases · version ${v}` : "Use cases · latest release"),
     early: "Each use case says what shows it: a measured result, the automated tests, or an example you can run.",
   },
   overview: {
@@ -59,8 +57,8 @@ export const ui = {
     dev: "Example",
   } satisfies Record<Status, string>,
   statusHelp: {
-    shown: `In release ${VERSION}, with a result measured in graphos's own docs; each says on what.`,
-    target: `In release ${VERSION} and covered by graphos's automated tests; no result is measured for it here.`,
+    shown: "In graphos's latest release, with a result measured in graphos's own docs; each says on what.",
+    target: "In graphos's latest release and covered by graphos's automated tests; no result is measured for it here.",
     dev: "Shown by an example script in the repository, its output quoted in the docs.",
   } satisfies Record<Status, string>,
   tags: { problem: "Problem", product: "With graphos", how: "How it works" } satisfies Record<Tag, string>,

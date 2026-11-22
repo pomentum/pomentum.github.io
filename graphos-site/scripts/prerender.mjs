@@ -23,15 +23,10 @@ const vite = await createServer({ root: ROOT, logLevel: "error", server: { middl
 const { useCases, textEn, ideas, otherParts } = await vite.ssrLoadModule("/content/index.ts");
 const { ui, partText, shots } = await vite.ssrLoadModule("/content/en/ui.ts");
 const more = await vite.ssrLoadModule("/content/en/more.ts");
-const { VERSION } = await vite.ssrLoadModule("/content/version.ts");
 const { firstScreen } = await vite.ssrLoadModule("/src/ssr.tsx");
 const landing = firstScreen();
-// graphos's latest release, as the app reads it in the browser (src/latest.ts); these plain pages take it at each build, and
-// the release the page was built with when GitHub does not answer
-const LATEST = await fetch("https://api.github.com/repos/pomentum/graphos/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
-  .then((r) => (r.ok ? r.json() : null))
-  .then((j) => /^v?(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)$/.exec(j?.tag_name ?? "")?.[1] ?? VERSION)
-  .catch(() => VERSION);
+// No version is written into these pages: one taken at build would be out of date at graphos's next release. They link to the
+// latest release; the app shows its number, read from GitHub as the page opens (src/latest.ts).
 await vite.close();
 
 const css = readdirSync(join(OUT, "static")).find((f) => f.endsWith(".css"));
@@ -133,7 +128,7 @@ ${body}
 
 const badge = (status) => `<span class="badge st-${status}">${esc(ui.status[status])}</span>`;
 const publisher = { "@type": "Organization", name: "Pomentum", url: `${SITE}/` };
-const about = { "@type": "SoftwareApplication", name: "graphos", applicationCategory: "DeveloperApplication", softwareVersion: LATEST, license: "https://www.apache.org/licenses/LICENSE-2.0", codeRepository: REPO };
+const about = { "@type": "SoftwareApplication", name: "graphos", applicationCategory: "DeveloperApplication", license: "https://www.apache.org/licenses/LICENSE-2.0", codeRepository: REPO };
 
 // one page per use case
 for (const m of useCases) {
@@ -296,7 +291,8 @@ write(
 
 > ${ui.hero.title} ${ui.hero.audience}
 
-graphos is open source under the Apache License 2.0, at version ${LATEST}. Each use case below is written out step by step on a
+graphos is open source under the Apache License 2.0; its latest release is at ${REPO}/releases/latest. Each use case below is
+written out step by step on a
 page of its own, with its status (${Object.keys(ui.status).map((s) => `${ui.status[s]}: ${ui.statusHelp[s]}`).join(" ")}) and
 what that status rests on.
 
@@ -327,4 +323,4 @@ ${useCases.map(line).join("\n")}
   writeFileSync(file, next);
 }
 
-console.log(`prerender: ${useCases.length} use cases, the landing page's first view, the list and How it works; sitemap.xml and llms.txt; graphos ${LATEST}`);
+console.log(`prerender: ${useCases.length} use cases, the landing page's first view, the list and How it works; sitemap.xml and llms.txt`);

@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { VERSION } from "../content/version";
 
-// graphos's latest release, read from GitHub in the browser, so a new release shows on the page without rebuilding it. The
-// answer is kept for six hours (GitHub allows 60 unauthenticated requests an hour per address); with no answer, or one that is
-// not a version, the page shows the release it was built with. Only "Latest" and the version line follow it: the statuses keep
-// the release the use cases were checked against (content/version.ts).
+// graphos's latest release, read from GitHub in the browser, so a new release shows on the page without a change here and
+// without rebuilding it. Nothing in the built HTML names a version: until GitHub answers (and when it does not), the page says
+// "the latest release" and links to it. The answer is kept for an hour (GitHub allows 60 unauthenticated requests an hour per
+// address); an older one is shown at once and read again.
 
 const API = "https://api.github.com/repos/pomentum/graphos/releases/latest";
 const KEY = "graphos-latest-release";
-const TTL = 6 * 60 * 60 * 1000;
+const TTL = 60 * 60 * 1000;
 const SHAPE = /^v?(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)$/;
 
 function cached(): { v: string; at: number } | null {
@@ -38,8 +37,8 @@ function fetchLatest(): Promise<string | null> {
   return pending;
 }
 
-export function useLatestVersion(): string {
-  const [v, setV] = useState(() => cached()?.v ?? VERSION);
+export function useLatestVersion(): string | null {
+  const [v, setV] = useState<string | null>(() => cached()?.v ?? null);
   useEffect(() => {
     const c = cached();
     if (c && Date.now() - c.at < TTL) return;

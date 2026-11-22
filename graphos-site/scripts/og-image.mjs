@@ -46,6 +46,9 @@ try {
   const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 
   await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+  // without graphos's latest release, read from GitHub as the page opens: a version in the picture would go out of date
+  await send("Network.enable");
+  await send("Network.setBlockedURLs", { urls: ["*api.github.com*"] });
   await send("Page.navigate", { url: `${URL_}?theme=dark#/` });
   // wait for the first screen to be drawn, and its fonts
   let drawn = false;
