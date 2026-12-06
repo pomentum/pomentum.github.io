@@ -222,7 +222,7 @@ export const ui = {
     licence: "Syrmos licence",
     notice: "Notice",
     pomentum: "Pomentum",
-    note: "Syrmos, © 2026 Pomentum, is open source under the Apache License 2.0 and built on Node-RED, unmodified. Node-RED is a trademark of the OpenJS Foundation; Syrmos is not affiliated with it. Early and not yet released.",
+    note: "Syrmos, © 2026 Pomentum, is built on Node-RED, unmodified. Node-RED is a trademark of the OpenJS Foundation; Syrmos is not affiliated with it. Early and not yet released.",
   },
 };
 
