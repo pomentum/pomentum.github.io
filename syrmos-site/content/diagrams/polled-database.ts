@@ -23,7 +23,7 @@ export const polledDatabase: UseCaseMeta = {
       { id: "db", kind: "icon", icon: "database", x: 22, y: 126, w: 110, h: 96, label: "PostgreSQL", sub: "new rows" },
       { id: "bucket", kind: "icon", icon: "bucket", x: 22, y: 316, w: 110, h: 96, label: "object storage", sub: "one object per row" },
       { id: "bridge", kind: "bar", x: 162, y: 110, w: 34, h: 330, label: "connector bridge", tone: "open" },
-      { id: "cursor", kind: "pill", x: 250, y: 494, w: 200, h: 22, label: "cursor kept on the bus" },
+      { id: "cursor", kind: "pill", x: 200, y: 494, w: 200, h: 22, label: "cursor kept on the bus" },
       { id: "cp", kind: "panel", x: 300, y: 16, w: 380, h: 66, label: "control plane", sub: "runs traced · dead letters", tone: "engine" },
       { id: "script", kind: "panel", x: 240, y: 110, w: 520, h: 330, label: "a script on a timer", sub: "cron, every few minutes", tone: "danger" },
       { id: "s-pw", kind: "chip", x: 280, y: 200, w: 240, h: 30, label: "database password inside", hue: 2 },

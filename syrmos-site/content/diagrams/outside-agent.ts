@@ -20,7 +20,7 @@ export const outsideAgent: UseCaseMeta = {
     nodes: [
       { id: "person", kind: "icon", icon: "person", x: 22, y: 24, w: 104, h: 90, label: "a person", sub: "allows the agent" },
       { id: "agent", kind: "icon", icon: "agent", x: 22, y: 250, w: 104, h: 96, label: "an outside agent", sub: "MCP client" },
-      { id: "key", kind: "pill", x: 30, y: 370, w: 150, h: 26, label: "admin API key", tone: "protected" },
+      { id: "key", kind: "pill", x: 30, y: 392, w: 150, h: 26, label: "admin API key", tone: "protected" },
       { id: "reviewer", kind: "icon", icon: "reviewer", x: 840, y: 24, w: 104, h: 90, label: "the person decides", sub: "in the Syrmos UI" },
       { id: "audit", kind: "icon", icon: "log", x: 840, y: 300, w: 104, h: 96, label: "audit log", sub: "per tenant" },
       { id: "cp", kind: "panel", x: 220, y: 20, w: 520, h: 104, label: "control plane · MCP server", sub: "as the person, with the scopes they chose", tone: "engine" },

@@ -45,7 +45,7 @@ export function cut(pts: Pt[], frac: number): { pts: Pt[]; at: Pt } {
 export const pathOf = (pts: Pt[]) => pts.map((p, i) => `${i ? "L" : "M"}${p[0]} ${p[1]}`).join(" ");
 
 /** A rounded rectangle with a small cut corner at the top right. */
-function panelPath(x: number, y: number, w: number, h: number, r = 12, c = 11) {
+function panelPath(x: number, y: number, w: number, h: number, r = 0, c = 10) {
   return `M${x + r} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
 }
 
@@ -75,7 +75,7 @@ function NodeShape({ n, uid, sub }: { n: DNode; uid: string; sub?: string }) {
     case "bar":
       return (
         <>
-          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={9} />
+          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={0} />
           <text className="b-label" transform={`translate(${n.x + n.w / 2 + 4} ${n.y + n.h / 2}) rotate(-90)`} textAnchor="middle">
             {n.label}
           </text>
@@ -84,7 +84,7 @@ function NodeShape({ n, uid, sub }: { n: DNode; uid: string; sub?: string }) {
     case "hbar":
       return (
         <>
-          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={8} />
+          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={0} />
           <text className="b-label" x={n.x + n.w / 2} y={n.y + n.h / 2 + 4} textAnchor="middle">
             {n.label}
           </text>
@@ -93,7 +93,7 @@ function NodeShape({ n, uid, sub }: { n: DNode; uid: string; sub?: string }) {
     case "chip":
       return (
         <>
-          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={7} />
+          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={0} />
           <rect className={`sq hue-${n.hue ?? 0}`} x={n.x + 10} y={n.y + n.h / 2 - 5} width={10} height={10} rx={2} />
           <text className="c-label" x={n.x + 28} y={n.y + n.h / 2 + 4.5}>
             {sub ?? n.label}
@@ -103,7 +103,7 @@ function NodeShape({ n, uid, sub }: { n: DNode; uid: string; sub?: string }) {
     case "pill":
       return (
         <>
-          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={n.h / 2} />
+          <rect className="face" x={n.x} y={n.y} width={n.w} height={n.h} rx={2} />
           <text className="pl-label" x={n.x + n.w / 2} y={n.y + n.h / 2 + 4} textAnchor="middle">
             {sub ?? n.label}
           </text>
@@ -113,7 +113,7 @@ function NodeShape({ n, uid, sub }: { n: DNode; uid: string; sub?: string }) {
       const size = 40;
       return (
         <>
-          <rect className="hit" x={n.x} y={n.y} width={n.w} height={n.h} rx={10} />
+          <rect className="hit" x={n.x} y={n.y} width={n.w} height={n.h} rx={0} />
           <IconGlyph name={n.icon ?? "globe"} x={n.x + n.w / 2 - size / 2} y={n.y + 6} size={size} />
           <text className="i-label" x={n.x + n.w / 2} y={n.y + 64} textAnchor="middle">
             {n.label}
@@ -137,13 +137,13 @@ function Mover({ f, pts, still, blocked }: { f: DFlow; pts: Pt[]; still: boolean
   const dur = Math.max(1.1, len / SPEED);
   const body = f.msg ? (
     <>
-      <rect x={-(f.msg.length * 3.6 + 9)} y={-9} width={f.msg.length * 7.2 + 18} height={18} rx={9} className={`m-pill k-${f.kind}`} />
+      <rect x={-(f.msg.length * 3.6 + 9)} y={-9} width={f.msg.length * 7.2 + 18} height={18} rx={2} className={`m-pill k-${f.kind}`} />
       <text className="m-text" textAnchor="middle" y={4}>
         {f.msg}
       </text>
     </>
   ) : (
-    <circle r={5} className={`m-dot k-${f.kind}`} />
+    <rect x={-4.5} y={-4.5} width={9} height={9} className={`m-dot k-${f.kind}`} />
   );
   if (still) {
     const at = cut(pts, blocked ? 0.85 : 0.55).at;
@@ -185,7 +185,7 @@ export function FlowLine({ f, uid, on, active, blocked, still }: { f: DFlow; uid
       )}
       {half && (
         <g className="cross" transform={`translate(${half.at[0]} ${half.at[1]})`}>
-          <circle r={11} />
+          <rect x={-11} y={-11} width={22} height={22} />
           <path d="M-4.5 -4.5L4.5 4.5M4.5 -4.5L-4.5 4.5" />
         </g>
       )}

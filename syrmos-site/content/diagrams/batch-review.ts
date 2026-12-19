@@ -41,7 +41,7 @@ export const batchReview: UseCaseMeta = {
       { id: "decide", kind: "control", pts: [[828, 185], [780, 185], [780, 255], [672, 255]], label: "approved", labelAt: 0.3 },
       { id: "publish", kind: "data", pts: [[672, 325], [828, 325]], msg: "published" },
       { id: "link", kind: "control", pts: [[450, 188], [450, 84]], label: "runs linked under batch-0417", labelAt: 0.5 },
-      { id: "replay", kind: "control", pts: [[350, 84], [350, 188]], label: "replay", labelAt: 0.5 },
+      { id: "replay", kind: "control", pts: [[350, 84], [350, 188]], label: "replay", labelAt: 0.2 },
       { id: "audit-l", kind: "control", pts: [[662, 43], [718, 43]] },
     ],
     steps: [
