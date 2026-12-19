@@ -35,7 +35,7 @@ export const leaveAnytime: UseCaseMeta = {
     ],
     flows: [
       { id: "stuck", kind: "fail", pts: [[164, 85], [376, 85], [376, 194]], label: "only through the service", labelAt: 0.35 },
-      { id: "sql", kind: "data", pts: [[164, 85], [230, 85], [230, 330], [274, 330]], msg: "SELECT", label: "no graphos running", labelAt: 0.2 },
+      { id: "sql", kind: "data", pts: [[164, 85], [230, 85], [230, 330], [274, 330]], msg: "SELECT", label: "no graphos running", labelAt: 0.8 },
       { id: "out", kind: "data", pts: [[478, 365], [740, 365], [740, 235], [798, 235]], msg: "export" },
       { id: "dump-l", kind: "data", pts: [[478, 420], [760, 420], [760, 385], [798, 385]], msg: "pg_dump" },
       { id: "ops-l", kind: "control", pts: [[164, 235], [210, 235], [210, 380], [274, 380]] },

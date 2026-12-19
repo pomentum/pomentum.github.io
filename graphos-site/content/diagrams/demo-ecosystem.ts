@@ -25,7 +25,7 @@ export const demoEcosystem: UseCaseMeta = {
       api(),
       db(),
       tenant("t-demo", "demo", 0, "an invented ecosystem"),
-      row("d1", "Package: Library · Framework · Tool", 0, 0, 0),
+      row("d1", "Library · Framework · Tool", 0, 0, 0),
       row("d2", "Person · Team · Organisation", 0, 1, 1),
       row("d3", "Topic", 0, 2, 2),
       row("d4", "DEPENDS_ON · MAINTAINS · …", 0, 3, 3),

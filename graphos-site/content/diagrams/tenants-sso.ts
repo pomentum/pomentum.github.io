@@ -35,7 +35,7 @@ export const tenantsSso: UseCaseMeta = {
       { id: "shared", kind: "panel", x: 250, y: 196, w: 480, h: 290, label: "one service account", sub: "every audit line says the same name", tone: "danger" },
     ],
     flows: [
-      { id: "same", kind: "fail", pts: [[164, 235], [376, 235], [376, 300]], label: "who asked?", labelAt: 0.3 },
+      { id: "same", kind: "fail", pts: [[164, 235], [376, 235], [376, 300]], label: "who asked?", labelAt: 0.18 },
       { id: "register", kind: "control", pts: [[164, 385], [224, 385], [224, 104], [248, 104]], label: "POST /v1/tenants", labelAt: 0.1 },
       { id: "sso", kind: "control", pts: [[798, 85], [584, 85]], label: "sign in · PKCE", labelAt: 0.5 },
       { id: "p-api", kind: "control", pts: intoApi(0), msg: "token" },
