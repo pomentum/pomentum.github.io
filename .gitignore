@@ -2,7 +2,8 @@
 .claude/
 node_modules/
 # built by the pages workflow on every push: Syrmos's page and redirects from its first address (from syrmos-site/), and
-# graphos's page (from graphos-site/)
+# graphos's page (from graphos-site/), and harax's (from harax-site/)
 syrmos/
 use-cases/
 graphos/
+harax/

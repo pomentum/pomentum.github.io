@@ -11,8 +11,11 @@
 <meta property="og:description" content="Pomentum is an open-source hub. We explore ideas and turn them into real solutions.">
 <meta property="og:url" content="https://www.pomentum.dev/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('graphos-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=20261119">
+<script>try{var t=localStorage.getItem('graphos-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=20261219">
 </head>
 <body>
 <div class="bar"><div class="bar-inner">
@@ -26,22 +29,53 @@
 
 <div class="wrap">
 <main>
-  <header class="top">
-    <p class="entry">
-      <dfn class="headword">pomentum</dfn>
-      <span class="pron">/poʊˈmɛn.təm/</span>
-      <span class="pos">noun</span>
-      <span class="def">the momentum of what's possible.</span>
-    </p>
-    <h1>From possible to in motion</h1>
-    <p class="intro">Pomentum is an open-source hub.<br>We explore ideas and turn them into real solutions.</p>
+  <header class="top hero">
+    <div class="hero-copy">
+      <p class="label"><b>[</b> Open-source hub <b>]</b></p>
+      <h1><span class="ln"><span style="--i:0">From</span></span> <span class="ln"><span style="--i:1">possible</span></span> <span class="ln"><span style="--i:2">to <em>in motion</em></span></span></h1>
+      <p class="intro">Pomentum is an open-source hub.<br>We explore ideas and turn them into real solutions.</p>
+      <p class="cta">
+        <a class="btn primary" href="#projects">Explore projects</a>
+        <a class="btn" href="https://github.com/pomentum">GitHub</a>
+      </p>
+      <p class="entry">
+        <dfn class="headword">pomentum</dfn>
+        <span class="pron">/poʊˈmɛn.təm/</span>
+        <span class="pos">noun</span>
+        <span class="def">the momentum of what's possible.</span>
+      </p>
+    </div>
+    <!-- The terminal and the three facts under it repeat what the cards say (which project is public, which is early).
+         Change them with the cards when a repository opens. Without JavaScript the listing below is what shows. -->
+    <figure class="panel" aria-label="Illustration: the three projects shown in a terminal">
+      <div class="panel-head"><span>pomentum</span><span class="where">github.com/pomentum</span></div>
+      <pre class="term" id="term"><span class="p">$</span> ls projects/
+<span class="ok">✓</span> graphos  <span class="dim">property graph · Apache-2.0</span>
+<span class="ok">✓</span> syrmos   <span class="dim">Node-RED platform · early</span>
+<span class="ok">✓</span> harax    <span class="dim">agent containers · early</span>
+<span class="p">$</span> <span class="caret"></span></pre>
+      <div class="panel-foot"><span>3 projects</span><span class="live">open source</span></div>
+    </figure>
   </header>
 
-  <h2 id="projects">Projects</h2>
-  <div class="cards">
+  <ul class="strip reveal">
+    <li><b>3</b>projects</li>
+    <li><b>1</b>open source today</li>
+    <li><b>2</b>early</li>
+  </ul>
+
+  <h2 id="projects" class="reveal" data-label="[ Projects ]">Ideas turned into real solutions</h2>
+  <div class="cards reveal">
     <!-- One card per public project. The text is the project's own README
          tagline; no claim here that its docs do not make. -->
     <article class="card">
+      <p class="num">01 / 03</p>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid meet">
+          <g class="edges" fill="none" stroke-width="1"><path d="M28 62 L92 28 L152 54 L214 22 L290 50"/><path d="M92 28 L112 76 L152 54"/><path d="M214 22 L244 74 L290 50"/><path d="M28 62 L60 80 L112 76"/></g>
+          <g class="nodes"><circle cx="28" cy="62" r="4.5"/><circle cx="92" cy="28" r="5.5"/><circle cx="152" cy="54" r="4.5"/><circle cx="214" cy="22" r="5.5"/><circle cx="290" cy="50" r="4.5"/><circle cx="112" cy="76" r="4"/><circle cx="244" cy="74" r="4"/><circle cx="60" cy="80" r="3.5"/></g>
+        </svg>
+      </div>
       <div class="card-head">
         <h3><a href="graphos/">graphos</a></h3>
         <span class="tag">Apache-2.0</span>
@@ -61,6 +95,14 @@
       </p>
     </article>
     <article class="card">
+      <p class="num">02 / 03</p>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid meet">
+          <g class="boxes" stroke-width="1"><rect x="14" y="30" width="58" height="32"/><rect x="100" y="30" width="58" height="32"/><rect x="186" y="30" width="58" height="32"/><rect class="hot" x="262" y="30" width="44" height="32"/></g>
+          <g class="flow" fill="none" stroke-width="1.5"><path d="M72 46 H100"/><path d="M158 46 H186"/><path d="M244 46 H262"/></g>
+          <path class="retry" fill="none" stroke-width="1" d="M129 62 V78 H215 V62"/>
+        </svg>
+      </div>
       <div class="card-head">
         <h3><a href="syrmos/">syrmos</a></h3>
         <span class="tags"><span class="tag">Early</span></span>
@@ -78,6 +120,33 @@
         <span class="off" aria-disabled="true" title="Not public yet">Source · not public yet</span>
       </p>
     </article>
+    <article class="card">
+      <p class="num">03 / 03</p>
+      <div class="viz" aria-hidden="true">
+        <svg viewBox="0 0 320 92" preserveAspectRatio="xMidYMid meet">
+          <g class="boxes" stroke-width="1"><rect class="pair" x="12" y="14" width="150" height="64" stroke-dasharray="4 4"/><rect x="26" y="32" width="46" height="28"/><rect class="hot" x="106" y="32" width="40" height="28"/></g>
+          <g class="flow" fill="none" stroke-width="1.5"><path d="M72 46 H106"/><path d="M146 46 H300"/></g>
+          <path class="gate" fill="none" stroke-width="2" d="M162 30 V62"/>
+          <circle class="canary" cx="48" cy="46" r="3.5"/>
+        </svg>
+      </div>
+      <div class="card-head">
+        <h3><a href="harax/">harax</a></h3>
+        <span class="tags"><span class="tag">Early</span></span>
+      </div>
+      <p>A locked-down pair of containers for each person's AI agent: no usable key inside, one guarded way out.</p>
+      <p class="muted">Whoever tricks the agent gains very little: it holds no usable key and has no network but its door agent, a planted canary shuts the door if it leaves, and each person's pair is removed when idle.</p>
+      <ul class="facts">
+        <li>Per-person containers</li>
+        <li>Canary tripwire</li>
+        <li>Runs behind your LiteLLM</li>
+      </ul>
+      <p class="links">
+        <a href="harax/">Website</a>
+        <a href="harax/use-cases/">Use cases</a>
+        <span class="off" aria-disabled="true" title="Not public yet">Source · not public yet</span>
+      </p>
+    </article>
   </div>
 </main>
 
@@ -86,5 +155,44 @@
 </footer>
 </div>
 <script src="theme.js?v=20261029"></script>
+<script>
+// The terminal types its listing once, and the sections fade in as they come into view. With reduced motion, or without
+// JavaScript, the page shows the finished listing and every section at once.
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var term = document.getElementById('term');
+  if (term && !reduce) {
+    var P = '<span class="p">$</span> ', OK = '<span class="ok">✓</span> ', caret = '<span class="caret"></span>';
+    var cmd = 'ls projects/';
+    var rows = [
+      OK + 'graphos  <span class="dim">property graph · Apache-2.0</span>',
+      OK + 'syrmos   <span class="dim">Node-RED platform · early</span>',
+      OK + 'harax    <span class="dim">agent containers · early</span>'
+    ];
+    var done = [];
+    var show = function(cur){ term.innerHTML = done.concat([cur]).join('\n'); };
+    show(P + caret);
+    setTimeout(function(){
+      var n = 0;
+      (function type(){
+        show(P + cmd.slice(0, n) + caret);
+        if (n < cmd.length) { n++; setTimeout(type, 45 + Math.random() * 40); return; }
+        done.push(P + cmd);
+        var i = 0;
+        (function row(){
+          if (i < rows.length) { done.push(rows[i++]); show(''); setTimeout(row, 280); return; }
+          show(P + caret);
+        })();
+      })();
+    }, 500);
+  }
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduce) { items.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  items.forEach(function(e){ io.observe(e); });
+})();
+</script>
 </body>
 </html>

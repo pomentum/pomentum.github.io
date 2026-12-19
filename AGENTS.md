@@ -23,7 +23,11 @@ workflow (`.github/workflows/pages.yml`) builds on every push to `main`; the sit
 - **Every project's page is built here.** A project repository that publishes a Pages site of its own is served at
   `/<project>/` instead of the folder here, so none does: graphos's page moved here from its repository's `docs/`.
 - **The landing page:** a card per project, using the project's own README tagline. When `style.css` or `theme.js` changes,
-  bump the `?v=` date on their links in `index.html` and `404.html`.
+  bump the `?v=` date on their links in `index.html` and `404.html`. The terminal in its first screen and the three facts under
+  it (projects, open source today, early) repeat what the cards say: change them in the same commit when a repository opens.
+  Its fonts (Archivo, Inter, JetBrains Mono) load from Google Fonts, as the project pages' do.
+- **The look** is one on every page: hard edges, Archivo capitals for the big words, bracketed mono links, one accent. The landing
+  page has it in `style.css`; each project page has it in the last block of its `src/styles.css`, the same block in all three.
 - **A project's page:** edit `syrmos-site/` or `graphos-site/` and commit the source alone; the workflow builds and publishes
   it. Build locally to check it first; never commit `syrmos/`, `use-cases/` or `graphos/`.
 
