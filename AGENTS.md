@@ -55,7 +55,9 @@ workflow (`.github/workflows/pages.yml`) builds on every push to `main`; the sit
 - **The link previews** are `syrmos-site/public/og.png` and `graphos-site/public/og.png`, a picture of each page's first screen.
   When a first screen changes, serve the site locally, run `node scripts/og-image.mjs` in that page's folder, and build again.
 - **Syrmos's walkthroughs:** eight, one per problem a reader has (`syrmos-site/content/walkthroughs.ts`), each step drawn from an
-  earlier walkthrough's checked diagram and showing the status of what shows it, never a better one. The earlier walkthroughs'
+  earlier walkthrough's checked diagram and showing the status of what shows it, never a better one. A ninth, `own-app` ("Build your
+  own app on it", on the Go SDK), stands beside them (`aside` in `content/index.ts`): it has a diagram of its own, is not a card on
+  the home page or in the gallery, and is reached from the spur walkthrough's "Try it" and from the spur part in How it works. The earlier walkthroughs'
   addresses redirect to the step that holds them (`redirects` in `syrmos-site/content/index.ts`); an address with none opens the
   site's 404 page.
 - **What the use cases may say:** facts only from the project's `main` branch. Each use case carries a status (Shown, Target,

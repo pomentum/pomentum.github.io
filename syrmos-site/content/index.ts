@@ -12,7 +12,14 @@ import { connectServices as connectServicesEn } from "./en/connect-services";
 import { aiHelps as aiHelpsEn } from "./en/ai-helps";
 import { besideTheMachines as besideTheMachinesEn } from "./en/beside-the-machines";
 
-export const useCases: UseCaseMeta[] = [coldRoom, customersApart, changeSafely, nothingLost, personDecides, connectServices, aiHelps, besideTheMachines];
+import { ownApp } from "./diagrams/own-app";
+import { ownApp as ownAppEn } from "./en/own-app";
+
+/** The walkthroughs. The last one is `aside`: not a reader's problem, reached from the spur walkthrough and from How it works. */
+export const useCases: UseCaseMeta[] = [coldRoom, customersApart, changeSafely, nothingLost, personDecides, connectServices, aiHelps, besideTheMachines, { ...ownApp, aside: true }];
+
+/** The walkthroughs the home page and the gallery list: every one but those beside them. */
+export const listed: UseCaseMeta[] = useCases.filter((m) => !m.aside);
 
 export const textEn: Record<string, UseCaseText> = {
   "cold-room": coldRoomEn,
@@ -23,6 +30,7 @@ export const textEn: Record<string, UseCaseText> = {
   "connect-services": connectServicesEn,
   "ai-helps": aiHelpsEn,
   "beside-the-machines": besideTheMachinesEn,
+  "own-app": ownAppEn,
 };
 
 /**

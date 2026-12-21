@@ -21,7 +21,7 @@ npm run preview    # the built site at http://localhost:5181
 | Path | What |
 |---|---|
 | `content/types.ts` | The shape of a walkthrough: a diagram (nodes, flows, and per step what is shown, marked and moving) and its words |
-| `content/index.ts` | The eight walkthroughs, in the order to learn Syrmos; the redirects from the earlier walkthroughs' addresses; which walkthroughs show each of the five ideas best |
+| `content/index.ts` | The eight walkthroughs, in the order to learn Syrmos, and `own-app` beside them (`aside`: not a card, reached by a link); the redirects from the earlier walkthroughs' addresses; which walkthroughs show each of the five ideas best |
 | `content/walkthroughs.ts` | The seven problem walkthroughs: each step a source walkthrough's diagram at one of its steps, and a step's own evidence where it is less than its source's |
 | `content/diagrams/<slug>.ts` | What each walkthrough draws, step by step: the cold room's, and the earlier walkthroughs' that the seven are drawn from; no prose |
 | `content/en/<slug>.ts` | The words: title, situation, each step's story and metric values, the parts, Try it, the status note |

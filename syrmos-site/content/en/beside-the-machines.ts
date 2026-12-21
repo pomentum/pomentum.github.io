@@ -78,6 +78,7 @@ export const besideTheMachines: UseCaseText = {
     text: "The spur guide shows how to give an instrument to a spur and plan for a show. The trial's script runs with stand-ins, or with a synth on the machine.",
     href: "https://github.com/pomentum/syrmos/blob/main/docs/guide/spurs.md",
     linkText: "Read the spur guide",
+    to: { slug: "own-app", linkText: "Build your own app on it" },
   },
   statusNote:
     "Shown: a trial (44 checks, passed on 2026-11-19 on one Windows desktop) running the spur's own agent and a real cell, with every MIDI port virtual. The timings are from those virtual ports, not from a device. Not yet run: a synth on USB, Linux or a Raspberry Pi. Built and covered by the spur's own tests: enrolling a machine with one link and running a cell on it with no Docker. The Linux package is installed in tests on a bare Debian; the Windows setup is staged but not yet compiled, and neither service has yet run under a real service manager (the trial above ran the agent itself on one Windows desktop). Not yet: a real Raspberry Pi, signed updates and a published release. In development: at a plant, reads are built and writes are not; a desk's pads and shortcuts are built and tested on recorded key streams, not on a real pad.",
