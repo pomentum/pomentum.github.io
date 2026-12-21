@@ -1,15 +1,15 @@
 import type { UseCaseText } from "../types";
 
-// One story for a developer, not a reader's problem: a small desktop app on the Go SDK, in six steps. It stays beside the problem
+// One story for a developer, not a reader's problem: a small app on the Go SDK, in six steps. It stays beside the problem
 // cards (`aside`) and is reached from the spur walkthrough's "Try it" and from the spur part in How it works. No code on the page.
 // Source: packages/syrmos-sdk-go on main, docs/guide/sdk.md, its compiled example tests/host/example_standalone_test.go, FEAT-0032.
 export const ownApp: UseCaseText = {
   title: "Build your own app on it",
-  situation: "A small desktop app wants an automation of its own, and its authors would rather not write the glue by hand.",
+  situation: "A small app, on a desktop or with a web screen, wants an automation of its own, and its authors would rather not write the glue by hand.",
   caveat: "In development: built and tested, but no real app has been built on it yet.",
-  team: "Developers of small desktop apps",
+  team: "Developers of small apps",
   context:
-    "A small desktop app wants an automation of its own: read something on the machine, act on it, keep working without a server. Its authors write the glue by hand: a loop that polls, retries here and there, passwords kept inside the app, and no clear line for what the app may touch.",
+    "A small app that runs on a person's machine, a desktop program or one with a web screen, wants an automation of its own: read something on the machine, act on it, keep working without a server. Its authors write the glue by hand: a loop that polls, retries here and there, passwords kept inside the app, and no clear line for what the app may touch.",
   metricLabels: {
     glue: "The glue the app writes",
     given: "What the person gave it",
@@ -68,5 +68,5 @@ export const ownApp: UseCaseText = {
     linkText: "Read the SDK guide",
   },
   statusNote:
-    "In development. Built and covered by the SDK's own tests, among them an example of under 80 lines that the compiler checks. An end-to-end test runs a real cell with no platform process, on one Windows machine, from a Node and a cell folder named by hand rather than from an engine. Not yet: a real app built on it; a test that runs a cell from an engine under Node's permission model; any end-to-end test in CI; a published engine, or any engine for macOS; a public tag (its version is 0, so its names can change); a run's trace is not kept. The refusal of a write is not shown by any test: the SDK passes the driver's question to what the app says was given, and the driver must ask it. Not tested with the network switched off.",
+    "In development. Built and covered by the SDK's own tests, among them an example of under 80 lines that the compiler checks. An end-to-end test runs a real cell with no platform process, on one Windows machine, from a Node and a cell folder named by hand rather than from an engine. Not yet: a real app built on it; a test that runs a cell from an engine under Node's permission model; any end-to-end test in CI; a published engine, or any engine for macOS; a public tag (its version is 0, so its names can change); a run's trace is not kept. The refusal of a write is not shown by any test: the SDK passes the driver's question to what the app says was given, and the driver must ask it. Not tested with the network switched off. The SDK's guide describes a program on a person's machine. Whether that program shows a desktop window or a web screen is the app's own choice, and no app of either kind has been built on it yet; an app served from elsewhere is not what the guide documents.",
 };

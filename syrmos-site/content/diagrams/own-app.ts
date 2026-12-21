@@ -1,6 +1,6 @@
 import type { UseCaseMeta } from "../types";
 
-// An app of one's own on the Go SDK: a small desktop program opens a checked engine (Node and the cell), keeps the cell's flows in
+// An app of one's own on the Go SDK: a small program on a person's machine opens a checked engine (Node and the cell), keeps the cell's flows in
 // its own store, plays one connection, an inbox, with a driver of its own, and is given that inbox to read and nothing else; a write
 // to it is refused, and none of it needs the platform.
 // Source: packages/syrmos-sdk-go on main, docs/guide/sdk.md and its compiled example tests/host/example_standalone_test.go (under 80
@@ -21,7 +21,7 @@ export const ownApp: UseCaseMeta = {
     h: 520,
     nodes: [
       { id: "platform", kind: "panel", x: 330, y: 12, w: 300, h: 50, label: "the platform", sub: "not needed here", tone: "neutral", dashed: true },
-      { id: "app", kind: "panel", x: 160, y: 100, w: 640, h: 400, label: "your app", sub: "a small desktop program", tone: "ghost", dashed: true },
+      { id: "app", kind: "panel", x: 160, y: 100, w: 640, h: 400, label: "your app", sub: "a small program on the machine", tone: "ghost", dashed: true },
       { id: "glue", kind: "panel", x: 240, y: 170, w: 380, h: 150, label: "glue the app wrote itself", sub: "polling · retries · stored passwords", tone: "danger" },
       { id: "store", kind: "panel", x: 190, y: 150, w: 190, h: 60, label: "its own store", sub: "the cell's flows", tone: "neutral" },
       { id: "engine", kind: "panel", x: 190, y: 240, w: 190, h: 60, label: "a checked engine", sub: "Node and the cell", tone: "neutral" },
