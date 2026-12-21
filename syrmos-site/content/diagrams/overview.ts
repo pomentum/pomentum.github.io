@@ -1,7 +1,7 @@
 import type { DiagramDef } from "../types";
 
 // The home page's overview, after the README's concept diagram: who works in it → control plane → tenants' open and protected
-// cells over the bus; the connector bridge on the left, the credential gateway on the right; below, a spur (dashed, in development):
+// cells over the bus; the connector bridge on the left, the credential gateway on the right; below, a spur (dashed: a machine outside the platform's own host):
 // a tenant's own machine running a spur cell beside its machines and devices, synced over HTTPS through the spur service,
 // a process beside the control plane that keeps nothing (docs/guide/spurs.md, docs/architecture/spur.md; the README's concept picture). A spur does not join the bus: its embedded bus leaf is not built.
 
@@ -38,7 +38,7 @@ export const overview: DiagramDef = {
     { id: "demo-prod", kind: "panel", x: 656, y: 252, w: 104, h: 126, label: "prod", sub: "protected", tone: "protected" },
     { id: "bus", kind: "hbar", x: 226, y: 422, w: 548, h: 28, label: "bus · NATS JetStream" },
     { id: "spursvc", kind: "panel", x: 662, y: 106, w: 126, h: 72, label: "spur service", sub: "beside it", tone: "engine" },
-    { id: "spur", kind: "panel", x: 300, y: 486, w: 508, h: 170, label: "spur · in development", sub: "a tenant's own machine, on site", tone: "ghost", dashed: true },
+    { id: "spur", kind: "panel", x: 300, y: 486, w: 508, h: 170, label: "spur", sub: "a tenant's own machine, on site", tone: "ghost", dashed: true },
     { id: "spur-cell", kind: "panel", x: 330, y: 536, w: 200, h: 110, label: "acme-line-1", sub: "a spur cell, governed", tone: "open" },
     { id: "spur-read", kind: "chip", x: 346, y: 608, w: 168, h: 26, label: "read the line", hue: 0 },
     { id: "policy", kind: "pill", x: 652, y: 506, w: 128, h: 24, label: "local policy" },

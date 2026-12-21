@@ -69,7 +69,7 @@ export const connectServices: UseCaseText = {
       tag: "how",
       title: "A community node, a placeholder",
       body: [
-        "A Node-RED community node for the ERP gets a placeholder, never the real password. Syrmos adds the password on the way out, and only to the connection's allowed destinations.",
+        "A Node-RED community node for the ERP gets a placeholder, never the real password. Syrmos adds the password on the way out, and only to the connection's allowed destinations. The node itself is a registry item: checked for its age, publisher and known advisories, then, by default, approved by a second person before any cell can run it.",
       ],
     },
   ],
@@ -82,5 +82,5 @@ export const connectServices: UseCaseText = {
     text: "The chat room and broker trials run against servers in Docker; the trials list says how. Two guides cover the ERP connector and community nodes.",
   },
   statusNote:
-    "Shown: a trial against a throwaway chat server in Docker, run on 2026-10-29 and again on 2026-11-01: posting to rooms (11 checks), a room starting an automation in a real cell (8 checks) and review notices (11 checks); and a broker trial (23 of 23 checks, 2026-11-19) in which a second automation on the same connection reads one room's topic alone. Target: GitHub's signature check is shown by tests, but not against the real GitHub and Jira. The ERP connector and the community node are built and tried against stand-ins, not a real ERP.",
+    "Shown: a trial against a throwaway chat server in Docker, run on 2026-10-29 and again on 2026-11-01: posting to rooms (11 checks), a room starting an automation in a real cell (8 checks) and review notices (11 checks); and a broker trial (23 of 23 checks, 2026-11-19) in which a second automation on the same connection reads one room's topic alone. Target: GitHub's signature check is shown by tests, but not against the real GitHub and Jira. The ERP connector and the community node are built and tried against stand-ins, not a real ERP. The registry's checks and the second person's approval of a package are built.",
 };
