@@ -33,6 +33,8 @@ const usedBy = (p: PartId) => useCases.filter((m) => m.parts.includes(p)).map((m
 export function HowItWorks() {
   const i18n = useI18n();
   const { ui, parts } = i18n;
+  /** every glossary word counts as explained, so a part's text gets its `code` spans and no tooltips */
+  const plain = new Set(glossary.map((g) => g.id));
   return (
     <div className="wrap how">
       <header className="how-head">
@@ -55,8 +57,8 @@ export function HowItWorks() {
           <li key={idea.part} id={`part-${idea.part}`} tabIndex={-1}>
             <span className="idea-n">0{n + 1}</span>
             <h3>{parts[idea.part].name}</h3>
-            <p className="idea-line">{parts[idea.part].line}</p>
-            <p>{parts[idea.part].body}</p>
+            <p className="idea-line">{prose(parts[idea.part].line, plain)}</p>
+            <p>{prose(parts[idea.part].body, plain)}</p>
             <SeeIn slugs={idea.best} />
           </li>
         ))}
@@ -66,8 +68,8 @@ export function HowItWorks() {
         {otherParts.map((p) => (
           <li key={p} id={`part-${p}`} tabIndex={-1}>
             <h3>{parts[p].name}</h3>
-            <p className="idea-line">{parts[p].line}</p>
-            <p>{parts[p].body}</p>
+            <p className="idea-line">{prose(parts[p].line, plain)}</p>
+            <p>{prose(parts[p].body, plain)}</p>
             <SeeIn slugs={usedBy(p)} />
           </li>
         ))}

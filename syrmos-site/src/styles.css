@@ -172,7 +172,7 @@ details.toc a:hover, details.toc button:hover, details.toc a:focus-visible, deta
   .bar-links { margin-right: 0; }
   details.toc { display: block; }
 }
-@media (max-width: 440px) { details.toc .toc-label, .bar-sub { display: none; } .bar-inner { gap: 10px; } .mode button { padding: 8px 7px; } }
+@media (max-width: 440px) { details.toc .toc-label, .bar-sub { display: none; } .bar-inner { gap: 8px; } .mode button { padding: 8px 7px; } }
 
 /* — Home: the page header as on www.pomentum.dev/graphos/ — */
 .hero { padding: 64px 0 8px; max-width: 880px; }
@@ -732,3 +732,13 @@ body::after { bottom: -24rem; left: -14rem; background: radial-gradient(closest-
 }
 .t-engine .p-label { fill: var(--accent); }
 .n.s-hi, .n.s-warn { filter: none; }
+
+/* a 375 px phone: the breadcrumb, the menu and the theme switch fit on one line, and a metric's label wraps inside its box */
+@media (max-width: 440px) {
+  .bar { padding: 8px 12px; }
+  .bar-brand, .bar-home, .bar-name { gap: 6px; }
+  .bar-home, .bar-name { font-size: 13px; }
+  details.toc > summary { padding: 7px 9px; }
+  .mode button { padding: 8px 6px; font-size: 10px; letter-spacing: 0.04em; }
+}
+.m-label { white-space: normal; overflow-wrap: anywhere; }

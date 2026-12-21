@@ -665,3 +665,13 @@ body::after { bottom: -24rem; left: -14rem; background: radial-gradient(closest-
 }
 .t-engine .p-label { fill: var(--accent); }
 .n.s-hi, .n.s-warn { filter: none; }
+
+/* a 375 px phone: the breadcrumb, the menu and the theme switch fit on one line, and a metric's label wraps inside its box */
+@media (max-width: 440px) {
+  .bar { padding: 8px 12px; }
+  .bar-brand, .bar-home, .bar-name { gap: 6px; }
+  .bar-home, .bar-name { font-size: 13px; }
+  details.toc > summary { padding: 7px 9px; }
+  .mode button { padding: 8px 6px; font-size: 10px; letter-spacing: 0.04em; }
+}
+.m-label { white-space: normal; overflow-wrap: anywhere; }

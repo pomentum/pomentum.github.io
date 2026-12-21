@@ -233,10 +233,10 @@ ${groups}`;
     .map((d, i) => {
       const p = partText[d.part];
       const see = d.best.map((s) => `<a href="../use-cases/${s}/">${esc(textEn[s].title)}</a>`).join(", ");
-      return `<h2 class="eyebrow" id="part-${d.part}">${String(i + 1).padStart(2, "0")} · ${esc(p.name)}</h2>\n<p><strong>${esc(p.line)}</strong></p>\n<p>${esc(p.body)}</p>\n<p class="muted">See it in: ${see}</p>`;
+      return `<h2 class="eyebrow" id="part-${d.part}">${String(i + 1).padStart(2, "0")} · ${esc(p.name)}</h2>\n<p><strong>${prose(p.line)}</strong></p>\n<p>${prose(p.body)}</p>\n<p class="muted">See it in: ${see}</p>`;
     })
     .join("\n");
-  const other = otherParts.map((k) => `<dt id="part-${k}">${esc(partText[k].name)}</dt><dd>${esc(partText[k].line)} ${esc(partText[k].body)}</dd>`).join("\n");
+  const other = otherParts.map((k) => `<dt id="part-${k}">${esc(partText[k].name)}</dt><dd>${prose(partText[k].line)} ${prose(partText[k].body)}</dd>`).join("\n");
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="../use-cases/">${esc(ui.page.crumbs)}</a></nav>
 <h1 class="page-title">${esc(ui.nav.how)}</h1>
 <p class="case-situation">${esc(ui.hero.title)} ${esc(ui.hero.audience)}</p>
