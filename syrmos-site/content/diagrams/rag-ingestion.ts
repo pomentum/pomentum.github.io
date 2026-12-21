@@ -43,7 +43,7 @@ export const ragIngestion: UseCaseMeta = {
       { id: "stage-up", kind: "data", pts: [[565, 450], [565, 268]] },
       { id: "load-gw", kind: "gateway", pts: [[672, 251], [738, 251]], msg: "39 chunks" },
       { id: "gw-store", kind: "gateway", pts: [[776, 251], [834, 251]] },
-      { id: "deploy-bad", kind: "fail", pts: [[440, 84], [440, 150], [690, 150], [690, 358]], label: "refused: the path skips the scan", labelAt: 0.35, blockAt: 0.3 },
+      { id: "deploy-bad", kind: "fail", pts: [[440, 84], [440, 150], [690, 150], [690, 358]], label: "refused: skips the scan", labelAt: 0.5, blockAt: 0.3 },
       { id: "trace", kind: "control", pts: [[600, 184], [600, 84]], label: "run · version digest", labelAt: 0.5 },
     ],
     steps: [

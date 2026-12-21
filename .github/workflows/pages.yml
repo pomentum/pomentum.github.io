@@ -1,5 +1,5 @@
 # Publishes www.pomentum.dev. GitHub Pages' source is this workflow (Settings, Pages, Source: GitHub Actions), not the branch:
-# it builds Syrmos's page from syrmos-site/ and graphos's from graphos-site/, and publishes only the files listed in "Assemble",
+# it builds Syrmos's page from syrmos-site/, graphos's from graphos-site/ and harax's from harax-site/, and publishes only the files listed in "Assemble",
 # so the repository's notes (README.md, AGENTS.md, CLAUDE.md), the pages' source and tools/ are never public. A new public file
 # goes on that list.
 name: pages
@@ -32,6 +32,7 @@ jobs:
           cache-dependency-path: |
             syrmos-site/package-lock.json
             graphos-site/package-lock.json
+            harax-site/package-lock.json
 
       - name: Build Syrmos's page and its use cases
         working-directory: syrmos-site
@@ -46,6 +47,12 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build harax's page and its use cases
+        working-directory: harax-site
+        run: |
+          npm ci
+          npm run build
+
       - name: Assemble the published files
         run: |
           mkdir _site
@@ -53,6 +60,7 @@ jobs:
           cp -r syrmos _site/syrmos
           cp -r use-cases _site/use-cases
           cp -r graphos _site/graphos
+          cp -r harax _site/harax
           node tools/site-index.mjs _site
 
       - uses: actions/configure-pages@v5

@@ -83,7 +83,7 @@ export const ui = {
   overview: {
     title: "The whole platform on one page",
     caption:
-      "People and AI agents alike work through one control point. Each customer's automations run in sealed spaces of their own (cells). Passwords are added only on the way out. A bus keeps work until it has been handled. A spur, a customer's own machine on site, is still in development.",
+      "People and AI agents alike work through one control point. Each customer's automations run in sealed spaces of their own (cells). Passwords are added only on the way out. A bus keeps work until it has been handled. A spur, a customer's own machine on site, runs a cell too: it is built, but not yet run on a real Raspberry Pi, and its updates are not yet signed.",
   },
   gallery: {
     title: "Use cases",
@@ -186,7 +186,7 @@ export const ui = {
         { k: "Dead letter", v: "Work that failed for a reason a retry can't fix, kept aside until it can be sent again." },
         { k: "Agent", v: "An AI program that acts in software on someone's behalf." },
         { k: "MCP", v: "The Model Context Protocol: a common way for AI agents to connect to tools and data." },
-        { k: "Spur", v: "A tenant's own machine on site, beside its equipment, that runs a cell there; still in development." },
+        { k: "Spur", v: "A tenant's own machine on site, beside its equipment, that runs a cell there. Built; not yet run on a real Raspberry Pi, and its updates are not yet signed." },
       ],
     },
   },
@@ -210,11 +210,11 @@ export const ui = {
     },
     {
       q: "How much does a cell use?",
-      a: "You choose a size per cell, from 128 MB of memory and a quarter of a CPU up to 1 GB and two CPUs; the default is 512 MB and one CPU, as hard limits. At rest, a cell of the development stack holds about 70 to 80 MB.",
+      a: "You choose a size per cell, from 128 MB of memory and a quarter of a CPU up to 1 GB and two CPUs; the default is 512 MB and one CPU, as hard limits.",
     },
     {
       q: "How do you know one tenant can't reach another?",
-      a: "By probes run from inside a cell, each with a negative control: on the installation's layout, all 53 pass. No cell or bridge reaches the internet, the cloud's metadata address, a database, the secret store or another cell. Measured on one Docker host.",
+      a: "By probes run from inside a cell, each with a negative control, on the installation's layout. No cell or bridge reaches the internet, the cloud's metadata address, a database, the secret store or another cell. Measured on one Docker host.",
     },
   ],
   footer: {
@@ -243,7 +243,7 @@ export const glossary: { id: string; re: RegExp; def: string }[] = [
   { id: "tenant", re: /\btenants?\b/i, def: "A customer, a site or a department: its cells, its connections and its people." },
   { id: "cell", re: /\bcells?\b/i, def: "A sealed box where one customer's flows run: its own Node-RED, in a container and a network of its own." },
   { id: "pipeline", re: /\bpipelines?\b/i, def: "A flow that does one job, from where its work comes in to where it goes, kept as numbered versions." },
-  { id: "spur", re: /\bspurs?\b/i, def: "A customer's own machine on site, beside its equipment, that runs a cell there; still in development." },
+  { id: "spur", re: /\bspurs?\b/i, def: "A customer's own machine on site, beside its equipment, that runs a cell there. Built; not yet run on a real Raspberry Pi, and its updates are not yet signed." },
   { id: "governed", re: /\bgoverned\b/i, def: "What every cell is by default: it runs only reviewed nodes, and code runs in a WebAssembly sandbox." },
   { id: "promotion", re: /\bpromotions?\b/i, def: "Copying a version of a pipeline from one cell into another, after its checks and any review it needs." },
 ];
@@ -251,7 +251,7 @@ export const glossary: { id: string; re: RegExp; def: string }[] = [
 export const partText: Record<PartId, { name: string; line: string; body: string }> = {
   cell: {
     name: "Cell",
-    line: "One Node-RED runtime of a tenant, in a container and a network of its own, or as a service on a spur.",
+    line: "One Node-RED runtime of a tenant, in a container and a network of its own, or run by a spur's agent.",
     body: "Each cell is unmodified Node-RED in a hardened container: a numeric non-root user, a read-only root, no capabilities and hard limits. It sits on an internal network that only the control plane and the bus join, so no cell reaches another. It is governed by default: only reviewed nodes run, and a tenant's code runs in a WebAssembly sandbox. On a spur, isolation comes from the machine and its local policy, not a container.",
   },
   "protected-cell": {
@@ -307,11 +307,11 @@ export const partText: Record<PartId, { name: string; line: string; body: string
   registry: {
     name: "Registry",
     line: "What may run: reviewed node packages, connectors, services and packs.",
-    body: "Node-RED packages are vetted from what they publish, never installed or run to check them: their publisher, provenance, signatures and known advisories, checked again daily. A second person approves them, and they are frozen into the cell image. Each cell's allow-list says what it may use, and a package reported as malicious is quarantined at once.",
+    body: "Node-RED packages are vetted from what they publish, never installed or run to check them: their publisher, provenance, signatures and known advisories, checked again daily. By default a second person approves them, and the platform delivers each cell's approved set to it read-only. Each cell's allow-list says what it may use, and a package reported as malicious is quarantined at once. Connectors, services and packs are versioned items too: each version is pinned by its digest, and one an operator adds or imports waits, by default, for a second person's approval.",
   },
   spur: {
-    name: "Spur (in development)",
+    name: "Spur",
     line: "A tenant's own machine, enrolled with one link, running a governed cell on site.",
-    body: "A spur is a tenant's own Linux machine, Raspberry Pi or Windows PC that runs a governed cell without containers and carries on when the network is down. The machine's administrator decides what it may reach there, MIDI ports, pads, printers and scanners, Modbus and OPC UA reads, the machine itself, in a local policy. Its enrolment, its cell and these targets run today; it has not yet run on a real Pi, and its updates are not yet signed.",
+    body: "A spur is a tenant's own Linux machine, Raspberry Pi or Windows PC. One link enrols it. Its agent is a service of the machine (a systemd unit on Linux, a Windows service) and runs the governed cell as its child, with no Docker, and carries on when the network is down. The machine's administrator decides what it may reach there, MIDI ports, pads, printers and scanners, Modbus and OPC UA reads, the machine itself, in a local policy. Its enrolment, its cell and these targets run today; it has not yet run on a real Pi, and its updates are not yet signed.",
   },
 };

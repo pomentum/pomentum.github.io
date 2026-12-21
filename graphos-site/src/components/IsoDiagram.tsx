@@ -103,7 +103,7 @@ function WallSign({ n, left }: { n: DNode; left: boolean }) {
   const py = fy + 16;
   return (
     <g className={`wall-sign t-${n.tone ?? "neutral"}`} transform={`translate(${px.toFixed(1)} ${py.toFixed(1)})`}>
-      <rect className="sign" x={-w / 2} y={-10} width={w} height={20} rx={10} />
+      <rect className="sign" x={-w / 2} y={-10} width={w} height={20} rx={2} />
       <text className="b-label" textAnchor="middle" y={4}>
         {n.label}
       </text>
@@ -111,10 +111,13 @@ function WallSign({ n, left }: { n: DNode; left: boolean }) {
   );
 }
 
-function IsoNode({ n, b, uid, sub }: { n: DNode; b: number; uid: string; sub?: string }) {
+function IsoNode({ n, b, uid, sub, holder }: { n: DNode; b: number; uid: string; sub?: string; holder?: boolean }) {
   const H = heightOf(n);
   const t = b + H;
   const tone = n.tone ?? "neutral";
+  // a panel that holds others lifts them up toward its own words: its note goes on the line of its name, when it fits
+  const labelW = n.label.length * 9 + 16;
+  const beside = !!holder && tone !== "neutral" && tone !== "ghost" && !!(sub ?? n.sub) && labelW + (sub ?? n.sub ?? "").length * 6.6 + 28 <= n.w;
   let body: ReactNode = null;
   switch (n.kind) {
     case "panel":
@@ -142,7 +145,7 @@ function IsoNode({ n, b, uid, sub }: { n: DNode; b: number; uid: string; sub?: s
             </text>
           ) : null}
           {(sub ?? n.sub) && tone !== "ghost" && (
-            <text className="p-sub" transform={flat(n.x + 14, n.y + 14, t)} y={20}>
+            <text className="p-sub" transform={flat(n.x + 14, n.y + 14, t)} x={beside ? labelW : 0} y={beside ? 4 : 20}>
               {sub ?? n.sub}
             </text>
           )}
@@ -200,7 +203,7 @@ function IsoNode({ n, b, uid, sub }: { n: DNode; b: number; uid: string; sub?: s
           <ellipse className="shadow" cx={px} cy={py + H + 2} rx={r * 1.5} ry={r * 0.75} />
           <Slab x={cx - r} y={cy - r} w={2 * r} h={2 * r} b={b} t={t} />
           <g className="billboard" transform={`translate(${px - 20} ${py - 50})`}>
-            <rect className="hit" x={-6} y={-4} width={52} height={50} rx={12} />
+            <rect className="hit" x={-6} y={-4} width={52} height={50} rx={0} />
             <g className="glyph" transform="scale(1.6667)">
               {ICONS[n.icon ?? "globe"].map((d, i) => (
                 <path key={i} d={d} vectorEffect="non-scaling-stroke" />
@@ -272,7 +275,9 @@ function bounds(def: DiagramDef): [number, number, number, number] {
   const xs = pts.map((p) => p[0]);
   const ys = pts.map((p) => p[1]);
   const pad = 10;
-  return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
+  // a lifted panel's name sits above its corner by about its own height: room at the top for it
+  const top = 26;
+  return [Math.min(...xs) - pad, Math.min(...ys) - top, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + pad + top];
 }
 
 export function IsoDiagram({ def, step, paused = false, replay = 0, still = false, label, describedBy, className }: DiagramProps) {
@@ -285,6 +290,14 @@ export function IsoDiagram({ def, step, paused = false, replay = 0, still = fals
   const vis = useMemo(() => visibleAt(def, step), [def, step]);
   const base = useMemo(() => bases(def.nodes, vis), [def, vis]);
   const box = useMemo(() => bounds(def), [def]);
+  const holding = useMemo(() => {
+    const out = new Set<string>();
+    for (const h of def.nodes) {
+      if (h.kind !== "panel" || h.tone === "ghost" || !vis.has(h.id)) continue;
+      if (def.nodes.some((c) => c.tone !== "ghost" && (c.kind === "panel" || c.kind === "chip" || c.kind === "pill") && vis.has(c.id) && inside(c, h))) out.add(h.id);
+    }
+    return out;
+  }, [def, vis]);
   const active = new Set(s.active ?? []);
   const blocked = new Set(s.blocked ?? []);
   const trace = s.trace ?? [];
@@ -352,7 +365,7 @@ export function IsoDiagram({ def, step, paused = false, replay = 0, still = fals
             className={`n n-${n.kind} t-${n.tone ?? "neutral"} ${on ? "on" : "off"} ${st ? "s-" + st : ""} ${traced ? (calm ? "lit" : "tracing") : ""}`}
             style={traced && !calm ? ({ animationDelay: `${ti * 0.6}s`, "--trace-t": `${traceT}s` } as CSSProperties) : undefined}
           >
-            <IsoNode n={n} b={base.get(n.id) ?? 0} uid={uid} sub={s.sub?.[n.id]} />
+            <IsoNode n={n} b={base.get(n.id) ?? 0} uid={uid} sub={s.sub?.[n.id]} holder={holding.has(n.id)} />
           </g>
         );
       })}

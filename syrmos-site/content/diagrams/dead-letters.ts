@@ -38,7 +38,7 @@ export const deadLetters: UseCaseMeta = {
       { id: "in", kind: "data", pts: [[124, 205], [248, 205]], msg: "no total" },
       { id: "to-dlq", kind: "fail", pts: [[672, 265], [728, 265]], label: "first attempt", labelAt: 0.5 },
       { id: "deploy", kind: "control", pts: [[450, 84], [450, 118]], label: "deploy the fix · v2", labelAt: 0.4 },
-      { id: "offer", kind: "control", pts: [[884, 328], [884, 280], [830, 280]], label: "offer again", labelAt: 0.3 },
+      { id: "offer", kind: "control", pts: [[884, 328], [884, 280], [830, 280]], label: "offer again", labelAt: 0.15 },
       { id: "again", kind: "data", pts: [[728, 270], [710, 270], [710, 205], [672, 205]], msg: "again" },
       { id: "out", kind: "data", pts: [[672, 325], [760, 325]], msg: "published" },
       { id: "audit-l", kind: "control", pts: [[662, 43], [718, 43]] },

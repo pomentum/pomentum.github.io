@@ -42,7 +42,7 @@ export const changingProduction: UseCaseMeta = {
     ],
     flows: [
       { id: "edit-live", kind: "fail", pts: [[142, 60], [196, 60], [196, 252], [288, 252]], label: "edit in place", labelAt: 0.2 },
-      { id: "deploy-dev", kind: "control", pts: [[142, 52], [326, 52], [326, 170]], label: "deploy v4", labelAt: 0.75 },
+      { id: "deploy-dev", kind: "control", pts: [[142, 52], [326, 52], [326, 170]], label: "deploy v4", labelAt: 0.9 },
       { id: "bus-dev", kind: "data", pts: [[326, 460], [326, 410]] },
       { id: "count", kind: "control", pts: [[400, 170], [400, 92]], label: "syrmos runs", labelAt: 0.5 },
       { id: "ask", kind: "control", pts: [[712, 46], [818, 46]], label: "review?", labelAt: 0.5 },

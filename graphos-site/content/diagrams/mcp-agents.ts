@@ -37,7 +37,7 @@ export const mcpAgents: UseCaseMeta = {
     ],
     flows: [
       { id: "glue", kind: "fail", pts: [[164, 85], [376, 85], [376, 194]], label: "glue code", labelAt: 0.35 },
-      { id: "signin", kind: "control", pts: intoApi(1), label: "sign in (OAuth, PKCE)", labelAt: 0.2 },
+      { id: "signin", kind: "control", pts: intoApi(1), label: "OAuth · PKCE", labelAt: 0.45 },
       { id: "call", kind: "control", pts: intoApi(0), msg: "tool call" },
       { id: "api-tools", kind: "control", pts: [[540, 118], [540, 254]] },
       { id: "read", kind: "gateway", pts: [[376, 118], [376, 254]], msg: "read" },

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useCases } from "../../content";
+import { listed, useCases } from "../../content";
 import { overview } from "../../content/diagrams/overview";
 import type { Status, UseCaseMeta } from "../../content/types";
 import { useI18n } from "../i18n";
@@ -256,7 +256,7 @@ export function Home(_props: { visited: string[] }) {
           </a>
         )}
         <ol className="problem-cards">
-          {useCases
+          {listed
             .filter((m) => m.slug !== tour.slug)
             .map((m, i) => {
               const w = textOf(m.slug);

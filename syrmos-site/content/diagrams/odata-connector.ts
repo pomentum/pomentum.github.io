@@ -46,7 +46,7 @@ export const odataConnector: UseCaseMeta = {
       { id: "gw-svc", kind: "gateway", pts: [[806, 225], [838, 225]] },
       { id: "next", kind: "gateway", pts: [[838, 255], [806, 255]], msg: "next link" },
       { id: "write-gw", kind: "gateway", pts: [[712, 315], [768, 315]], msg: "POST" },
-      { id: "csrf", kind: "gateway", pts: [[806, 315], [880, 315], [880, 294]], label: "fetch a token, then write", labelAt: 0.3 },
+      { id: "csrf", kind: "gateway", pts: [[806, 335], [880, 335], [880, 294]], label: "token, then write", labelAt: 0.5 },
       { id: "conn-l", kind: "gateway", pts: [[787, 418], [787, 442]] },
     ],
     steps: [

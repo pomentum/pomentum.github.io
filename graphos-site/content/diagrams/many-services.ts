@@ -30,8 +30,8 @@ export const manyServices: UseCaseMeta = {
       row("r-a2", "PLACED_BY", 0, 1, 1),
       row("r-s1", "Product", 1, 0, 0),
       row("r-s2", "IN_CATEGORY", 1, 1, 1),
-      { id: "dsn-a", kind: "pill", x: 22, y: 140, w: 140, h: 24, label: "a DSN, own Cypher", tone: "danger" },
-      { id: "dsn-b", kind: "pill", x: 22, y: 290, w: 140, h: 24, label: "a DSN, own Cypher", tone: "danger" },
+      { id: "dsn-a", kind: "pill", x: 22, y: 166, w: 140, h: 24, label: "a DSN, own Cypher", tone: "danger" },
+      { id: "dsn-b", kind: "pill", x: 22, y: 316, w: 140, h: 24, label: "a DSN, own Cypher", tone: "danger" },
       { id: "grants", kind: "pill", x: 600, y: 52, w: 200, h: 26, label: "orders: write on acme", tone: "open" },
       { id: "grants2", kind: "pill", x: 600, y: 84, w: 200, h: 26, label: "catalogue: read on sales", tone: "open" },
       { id: "token", kind: "pill", x: 600, y: 132, w: 200, h: 26, label: "token · 15 minutes" },
@@ -45,8 +45,8 @@ export const manyServices: UseCaseMeta = {
       { id: "b-api", kind: "control", pts: intoApi(1) },
       { id: "api-acme", kind: "gateway", pts: [[376, 118], [376, 254]], msg: "SQL" },
       { id: "api-sales", kind: "gateway", pts: [[540, 118], [540, 254]], msg: "SQL" },
-      { id: "b-acme", kind: "fail", pts: [[540, 118], [540, 180], [376, 180], [376, 254]], label: "catalogue → acme: 403", labelAt: 0.5, blockAt: 0.4 },
-      { id: "no-port", kind: "fail", pts: [[164, 85], [230, 85], [230, 330], [248, 330]], label: "no published port", labelAt: 0.2, blockAt: 0.7 },
+      { id: "b-acme", kind: "fail", pts: [[540, 118], [540, 180], [376, 180], [376, 254]], label: "catalogue → acme: 403", labelAt: 0.15, blockAt: 0.4 },
+      { id: "no-port", kind: "fail", pts: [[164, 85], [230, 85], [230, 330], [248, 330]], label: "no published port", labelAt: 0.45, blockAt: 0.7 },
     ],
     steps: [
       // 1 PROBLEM: every service holds the database

@@ -42,7 +42,7 @@ export const testsPromotion: UseCaseMeta = {
       { id: "run", kind: "control", pts: [[200, 84], [200, 128]], label: "run as test runs", labelAt: 0.3 },
       { id: "to-gw", kind: "gateway", pts: [[340, 261], [380, 261], [380, 104], [757, 104], [757, 108]], msg: "marked test" },
       { id: "mock-l", kind: "gateway", pts: [[788, 343], [776, 343]] },
-      { id: "no-real", kind: "fail", pts: [[776, 260], [834, 260]], label: "never reached", labelAt: 0.5, blockAt: 0.5 },
+      { id: "no-real", kind: "fail", pts: [[776, 260], [834, 260]], label: "never reached", labelAt: 0.85, blockAt: 0.5 },
       { id: "report-l", kind: "control", pts: [[195, 418], [195, 392]] },
       { id: "promote", kind: "control", pts: [[362, 220], [418, 220]], label: "promote", labelAt: 0.5 },
       { id: "refuse", kind: "fail", pts: [[362, 280], [418, 280]], label: "no report: refused", labelAt: 0.5, blockAt: 0.6 },

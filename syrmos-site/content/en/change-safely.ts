@@ -86,5 +86,5 @@ export const changeSafely: UseCaseText = {
     text: "The development setup includes this promotion: an acme test copy promoting into an acme live copy that asks for an approval. Write tests in the editor's Tests panel.",
   },
   statusNote:
-    "Shown: a trial against a real bus and cell, 20 checks passed twice on 2026-10-29: runs counted, a review approved through the API (not the screen drawn), the promotion with the review's id and its record; a rejected review promotes nothing, and a direct change to the live copy is refused. It promotes a simple hello automation; the order automation drawn stands in for any. Target: the step back, and tests with stand-ins, reports and the requirement before a promotion, are built and tested, not shown end to end.",
+    "Shown: a trial against a real bus and cell, 20 checks passed twice: runs counted, a review approved through the API (not the screen drawn), the promotion with the review's id and its record; a rejected review promotes nothing, and a direct change to the live copy is refused. It promotes a simple hello automation; the order automation drawn stands in for any. Target: the step back, and tests with stand-ins, reports and the requirement before a promotion, are built and tested, not shown end to end.",
 };

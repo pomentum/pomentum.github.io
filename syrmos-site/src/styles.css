@@ -172,7 +172,7 @@ details.toc a:hover, details.toc button:hover, details.toc a:focus-visible, deta
   .bar-links { margin-right: 0; }
   details.toc { display: block; }
 }
-@media (max-width: 440px) { details.toc .toc-label, .bar-sub { display: none; } .bar-inner { gap: 10px; } .mode button { padding: 8px 7px; } }
+@media (max-width: 440px) { details.toc .toc-label, .bar-sub { display: none; } .bar-inner { gap: 8px; } .mode button { padding: 8px 7px; } }
 
 /* — Home: the page header as on www.pomentum.dev/graphos/ — */
 .hero { padding: 64px 0 8px; max-width: 880px; }
@@ -635,3 +635,110 @@ table.strip .from a { margin-right: 6px; }
 .paths a { font-weight: 600; text-decoration: none; }
 /* a caption written as short sentences, one to a line */
 figcaption.lines { white-space: normal; }
+
+/* — The look of www.pomentum.dev: hard edges, Archivo capitals for the big words, bracketed mono links, a faint grid with a
+   soft accent light, a line that draws across a card on hover. It only overrides what is above. — */
+:root { --display: "Archivo", "Segoe UI", system-ui, sans-serif; }
+body {
+  background-image:
+    radial-gradient(64rem 30rem at 88% -8%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%);
+  background-size: auto;
+}
+/* two soft lights that drift behind the page */
+body::before, body::after { content: ""; position: fixed; z-index: -1; width: 46rem; height: 46rem; border-radius: 50%; filter: blur(90px); opacity: 0.5; pointer-events: none; }
+body::before { top: -18rem; right: -10rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent); animation: drift 22s ease-in-out infinite alternate; }
+body::after { bottom: -24rem; left: -14rem; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent); animation: drift 28s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(-6rem, 5rem) scale(1.15); } }
+
+.bar { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.bar-name { font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
+.bar-links a:not(.keep)::before { content: "[ "; color: var(--accent); }
+.bar-links a:not(.keep)::after { content: " ]"; color: var(--accent); }
+@media (max-width: 520px) { .bar-links a::before, .bar-links a::after { content: none; } }
+
+/* the big words */
+.hero h1.name { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.8rem, 8.6vw, 6.4rem); line-height: 0.9; letter-spacing: -0.02em; animation: lift 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes lift { from { opacity: 0; transform: translateY(24px); } }
+.section-head h2, .section-title { font-family: var(--display); font-weight: 900; text-transform: uppercase; letter-spacing: -0.015em; line-height: 0.98; }
+.page-title { font-family: var(--display); font-weight: 900; letter-spacing: -0.025em; line-height: 1.02; }
+.hero .lede { max-width: 38ch; }
+
+/* square corners everywhere */
+.btn, .btn.small, .tag, .badge, .chip, .mode, details.toc > summary, details.toc .panel, .filter-find, .filter-x, .esc, .view-switch,
+.card a, .overview, .stage, .story, .shot, .metric, .glance, .faq > div, .ideas li, .parts li, .summary, .tbl, .record, .does, .try, .verify,
+.context, .search, .meter, .skip, #story-text code, .faq code, .glance code, .summary code, .more-lead code, .bench code, .more-next code,
+.more-note code, .shot code, .term-tip, .caveat { border-radius: 0; }
+.btn { text-transform: uppercase; letter-spacing: 0.08em; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-weight: 500; font-size: 12.5px; }
+.btn.primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+/* a use case's card: no lift, a line draws across its top on hover */
+.card a { position: relative; background: var(--bg); }
+.card a:hover { transform: none; background: var(--panel); }
+.card a::before { content: ""; position: absolute; left: 0; top: 0; z-index: 1; height: 2px; width: 0; background: var(--accent); transition: width 0.4s ease; }
+.card a:hover::before { width: 100%; }
+.card h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .hero h1.name { animation: none !important; }
+  .card a::before { transition: none; }
+}
+
+/* the brand, as on www.pomentum.dev: a square of the accent, POMENTUM in the display face, then the product after a slash */
+.bar-brand { align-items: center; gap: 9px; }
+.bar-home { align-items: center; gap: 9px; font-family: var(--display); font-weight: 900; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+.bar-home:hover, .bar-home:focus-visible { color: var(--accent); }
+.bar-sep { color: var(--mute); font-family: var(--mono, "JetBrains Mono", monospace); }
+.bar-name { align-items: center; color: var(--accent); }
+
+/* diagrams in the same look: hard edges, one accent line, a faint grid behind, mono labels */
+.stage, .overview { position: relative; background: linear-gradient(var(--dot) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, var(--dot) 1px, transparent 1px) 0 0 / 28px 28px, var(--panel); }
+.stage::before, .overview::before { content: ""; position: absolute; left: -1px; top: -1px; width: 56px; height: 2px; background: var(--accent); pointer-events: none; }
+.n .face { stroke-width: 1.25; }
+.n .layer { fill: transparent; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.n-panel.t-engine .face { fill: color-mix(in srgb, var(--accent) 10%, var(--panel)) !important; }
+.i-label { font-family: var(--display); font-weight: 800; letter-spacing: 0; }
+.cross rect { fill: var(--bg); stroke: var(--danger); stroke-width: 2; }
+.m-pill { stroke: none; }
+.iso .face, .iso .side-l, .iso .side-r { stroke-linejoin: miter; }
+.iso .floor-plate { fill: color-mix(in srgb, var(--accent) 5%, transparent); stroke: color-mix(in srgb, var(--accent) 38%, var(--line)); }
+.iso .floor-grid { stroke: color-mix(in srgb, var(--accent) 30%, var(--line)); opacity: 0.45; }
+.iso .shadow { fill: rgba(0, 0, 0, 0.2); }
+.ld, .timeline .num { border-radius: 0; }
+
+/* diagram colours, one system. The accent is the page's own blue (hue 262). Its complement is amber (hue 80). Green (hue 165) and red
+   (hue 25) complete a rectangle round the colour wheel. All four share one lightness and one chroma per theme, so none shouts over
+   another: the hue alone says the meaning. Structure is neutral, the system's own parts are the accent, and green, amber and red appear
+   only as a thin line and a faint tint. The violet is gone. */
+:root, :root[data-theme="dark"] {
+  --open-text: oklch(0.80 0.10 165);
+  --prot-text: oklch(0.82 0.11 80);
+  --danger: oklch(0.75 0.13 25);
+}
+:root[data-theme="light"] {
+  --open-text: oklch(0.50 0.11 160);
+  --prot-text: oklch(0.52 0.11 70);
+  --danger: oklch(0.52 0.16 27);
+}
+:root, :root[data-theme="dark"], :root[data-theme="light"] {
+  --open-fill: color-mix(in oklab, var(--open-text) 8%, var(--panel));
+  --open-line: color-mix(in oklab, var(--open-text) 50%, var(--line));
+  --prot-fill: color-mix(in oklab, var(--prot-text) 8%, var(--panel));
+  --prot-line: color-mix(in oklab, var(--prot-text) 50%, var(--line));
+  --danger-fill: color-mix(in oklab, var(--danger) 8%, var(--panel));
+  --engine-a: color-mix(in oklab, var(--accent) 13%, var(--panel));
+  --engine-b: color-mix(in oklab, var(--accent) 9%, var(--panel));
+  --engine-line: color-mix(in oklab, var(--accent) 60%, var(--line));
+  --sq0: var(--accent); --sq1: var(--mute); --sq2: var(--prot-text); --sq3: var(--open-text);
+}
+.t-engine .p-label { fill: var(--accent); }
+.n.s-hi, .n.s-warn { filter: none; }
+
+/* a 375 px phone: the breadcrumb, the menu and the theme switch fit on one line, and a metric's label wraps inside its box */
+@media (max-width: 440px) {
+  .bar { padding: 8px 12px; }
+  .bar-brand, .bar-home, .bar-name { gap: 6px; }
+  .bar-home, .bar-name { font-size: 13px; }
+  details.toc > summary { padding: 7px 9px; }
+  .mode button { padding: 8px 6px; font-size: 10px; letter-spacing: 0.04em; }
+}
+.m-label { white-space: normal; overflow-wrap: anywhere; }

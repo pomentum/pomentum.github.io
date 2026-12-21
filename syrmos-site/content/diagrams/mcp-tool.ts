@@ -37,14 +37,14 @@ export const mcpTool: UseCaseMeta = {
     ],
     flows: [
       { id: "leak", kind: "fail", pts: [[552, 235], [834, 235]], label: "any tool, the token in the flow", labelAt: 0.5 },
-      { id: "allow", kind: "control", pts: [[614, 100], [614, 116], [845, 116], [845, 128]], label: "allow tool A", labelAt: 0.3 },
+      { id: "allow", kind: "control", pts: [[614, 100], [614, 116], [845, 116], [845, 128]], label: "allow tool A", labelAt: 0.55 },
       { id: "q", kind: "data", pts: [[124, 205], [248, 205]], msg: "a question" },
       { id: "call", kind: "gateway", pts: [[632, 265], [698, 265]], msg: "tool A" },
       { id: "gw-srv", kind: "gateway", pts: [[736, 265], [834, 265]] },
       { id: "back", kind: "gateway", pts: [[834, 290], [736, 290], [736, 325], [632, 325]], msg: "answer" },
       { id: "bao", kind: "gateway", pts: [[748, 413], [736, 413]] },
       { id: "call-b", kind: "fail", pts: [[632, 265], [698, 265]], label: "tool B: refused", labelAt: 0.5, blockAt: 0.8 },
-      { id: "changed", kind: "fail", pts: [[834, 240], [736, 240]], label: "tool A changed: refused", labelAt: 0.5, blockAt: 0.3 },
+      { id: "changed", kind: "fail", pts: [[834, 240], [736, 240]], label: "refused", labelAt: 0.86, blockAt: 0.3 },
       { id: "reaccept", kind: "control", pts: [[614, 100], [614, 116], [845, 116], [845, 128]], label: "sees the change, accepts it", labelAt: 0.3 },
     ],
     steps: [

@@ -232,6 +232,13 @@ export function UseCasePage({ slug, step }: { slug: string; step: number }) {
               {t.tryIt.linkText ?? ui.page.tryIt}
             </OutLink>
           ))}
+        {t.tryIt.to && (
+          <p>
+            <a className="btn" href={href.step(t.tryIt.to.slug, 1)}>
+              {t.tryIt.to.linkText} →
+            </a>
+          </p>
+        )}
       </section>
 
       {import.meta.env.DEV && t.verify && t.verify.length > 0 && (

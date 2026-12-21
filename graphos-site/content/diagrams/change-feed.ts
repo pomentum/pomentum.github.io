@@ -39,7 +39,7 @@ export const changeFeed: UseCaseMeta = {
       { id: "api-t", kind: "gateway", pts: [[376, 118], [376, 254]] },
       { id: "api-f", kind: "gateway", pts: [[540, 118], [540, 254]], msg: "recorded" },
       { id: "after", kind: "control", pts: [[798, 95], [582, 95]], label: "GET /changes?after=41", labelAt: 0.4 },
-      { id: "live", kind: "data", pts: [[582, 75], [798, 75]], msg: "event", label: "stream · SSE", labelAt: 0.6 },
+      { id: "live", kind: "data", pts: [[582, 75], [798, 75]], msg: "event", label: "stream · SSE", labelAt: 0.35 },
     ],
     steps: [
       // 1 PROBLEM: read it all again

@@ -71,5 +71,5 @@ export const personDecides: UseCaseText = {
     text: "The development setup's demo tenant has an order automation in a test copy, without a review: add one there. The trials list says how to run the batch trial.",
   },
   statusNote:
-    "Shown: a trial against a real bus and cell (15 checks, passed on 2026-10-24) follows one batch from intake to publication as linked runs, with the review and who approved it on the record; since 2026-10-26 it also does a run again through the API. Target: the demo order automation, received, scored and traced, is in the Syrmos screenshots, and a review that pauses a run until a person decides is shown in the trials, but an order automation that sends large orders to a review has not been shown end to end. What counts as large is the team's own rule.",
+    "Shown: a trial against a real bus and cell (15 checks, passed) follows one batch from intake to publication as linked runs, with the review and who approved it on the record; it also does a run again through the API. Target: the demo order automation, received, scored and traced, is in the Syrmos screenshots, and a review that pauses a run until a person decides is shown in the trials, but an order automation that sends large orders to a review has not been shown end to end. What counts as large is the team's own rule.",
 };

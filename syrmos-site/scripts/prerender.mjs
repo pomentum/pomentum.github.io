@@ -161,7 +161,7 @@ ${parts}
 <h2 class="eyebrow">${esc(ui.page.whyStatus)}: ${statusesOf(m, t).map((st) => esc(ui.status[st])).join(", ")}</h2>
 <p>${prose(t.statusNote)}</p>
 ${statusesOf(m, t).map((st) => `<p class="muted">${badge(st)} ${esc(ui.statusHelp[st])}</p>`).join("\n")}
-${shot ? `<figure class="shot"><figcaption><span class="eyebrow">${esc(ui.page.seeIt)}</span><span>${esc(shot.caption)}</span></figcaption><img src="${up}ui/${m.shot}.webp" alt="${esc(shot.alt)}" width="${shot.w}" height="${shot.h}" loading="lazy"></figure>\n` : ""}<section class="try"><h2 class="eyebrow">${esc(ui.page.tryIt)}</h2><p>${prose(t.tryIt.text)}</p>${tryLink}</section>
+${shot ? `<figure class="shot"><figcaption><span class="eyebrow">${esc(ui.page.seeIt)}</span><span>${esc(shot.caption)}</span></figcaption><img src="${up}ui/${m.shot}.webp" alt="${esc(shot.alt)}" width="${shot.w}" height="${shot.h}" loading="lazy"></figure>\n` : ""}<section class="try"><h2 class="eyebrow">${esc(ui.page.tryIt)}</h2><p>${prose(t.tryIt.text)}</p>${tryLink}${t.tryIt.to ? `<p><a class="btn" href="../${t.tryIt.to.slug}/">${esc(t.tryIt.to.linkText)} →</a></p>` : ""}</section>
 <h2 class="eyebrow">${esc(ui.page.related)}</h2>
 <ul>
 ${related}
@@ -303,6 +303,7 @@ ${useCases.map(line).join("\n")}
 
 - [Pomentum](${SITE}/): the organisation's page and its projects.
 - [graphos](${SITE}/graphos/): a multi-tenant property-graph service, PostgreSQL and Apache AGE behind a typed HTTP API.
+- [harax](${SITE}/harax/): a locked-down pair of containers for each person's AI agent.
 `,
   );
 }
