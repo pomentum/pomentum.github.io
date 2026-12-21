@@ -21,7 +21,7 @@ const REPO_PUBLIC = false; // as PUBLIC in src/components/OutLink.tsx
 
 // the content, loaded as the app loads it
 const vite = await createServer({ root: ROOT, logLevel: "error", server: { middlewareMode: true }, appType: "custom" });
-const { useCases, textEn, ideas, otherParts, redirects } = await vite.ssrLoadModule("/content/index.ts");
+const { useCases, listed, textEn, ideas, otherParts, redirects } = await vite.ssrLoadModule("/content/index.ts");
 const { statusesOf, sceneAt } = await vite.ssrLoadModule("/content/walkthroughs.ts");
 const { ui, partText, shots } = await vite.ssrLoadModule("/content/en/ui.ts");
 const { tour, slugOf, problemWords, cardOf } = await vite.ssrLoadModule("/content/en/problems.ts");
@@ -161,7 +161,7 @@ ${parts}
 <h2 class="eyebrow">${esc(ui.page.whyStatus)}: ${statusesOf(m, t).map((st) => esc(ui.status[st])).join(", ")}</h2>
 <p>${prose(t.statusNote)}</p>
 ${statusesOf(m, t).map((st) => `<p class="muted">${badge(st)} ${esc(ui.statusHelp[st])}</p>`).join("\n")}
-${shot ? `<figure class="shot"><figcaption><span class="eyebrow">${esc(ui.page.seeIt)}</span><span>${esc(shot.caption)}</span></figcaption><img src="${up}ui/${m.shot}.webp" alt="${esc(shot.alt)}" width="${shot.w}" height="${shot.h}" loading="lazy"></figure>\n` : ""}<section class="try"><h2 class="eyebrow">${esc(ui.page.tryIt)}</h2><p>${prose(t.tryIt.text)}</p>${tryLink}</section>
+${shot ? `<figure class="shot"><figcaption><span class="eyebrow">${esc(ui.page.seeIt)}</span><span>${esc(shot.caption)}</span></figcaption><img src="${up}ui/${m.shot}.webp" alt="${esc(shot.alt)}" width="${shot.w}" height="${shot.h}" loading="lazy"></figure>\n` : ""}<section class="try"><h2 class="eyebrow">${esc(ui.page.tryIt)}</h2><p>${prose(t.tryIt.text)}</p>${tryLink}${t.tryIt.to ? `<p><a class="btn" href="../${t.tryIt.to.slug}/">${esc(t.tryIt.to.linkText)} →</a></p>` : ""}</section>
 <h2 class="eyebrow">${esc(ui.page.related)}</h2>
 <ul>
 ${related}
@@ -183,7 +183,7 @@ ${related}
 // the list of them
 {
   // one list, in the order to learn Syrmos (content/index.ts)
-  const groups = `<h2 class="eyebrow">${esc(ui.gallery.lede)}</h2>\n<ol class="static-list">\n${useCases
+  const groups = `<h2 class="eyebrow">${esc(ui.gallery.lede)}</h2>\n<ol class="static-list">\n${listed
     .map(
       (m, i) =>
         `<li><h3>${i + 1}. <a href="${m.slug}/">${esc(textEn[m.slug].title)}</a> ${cardStatus(m)}</h3><p>${esc(cardOf(m.slug) ?? textEn[m.slug].situation)}</p></li>`,

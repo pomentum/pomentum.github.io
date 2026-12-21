@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useCases } from "../../content";
+import { listed, useCases } from "../../content";
 import { overview } from "../../content/diagrams/overview";
 import type { Status, UseCaseMeta } from "../../content/types";
 import { useI18n } from "../i18n";
@@ -62,7 +62,7 @@ export function Gallery({ visited }: { visited: string[] }) {
 
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return useCases.filter((m) => {
+    return listed.filter((m) => {
       if (status !== "all" && !statusesOf(m, i18n.text(m.slug)?.t).includes(status)) return false;
       if (!words.length) return true;
       const t = i18n.text(m.slug)?.t;
@@ -120,7 +120,7 @@ export function Gallery({ visited }: { visited: string[] }) {
             )}
           </div>
           <span className="filter-count" id="filter-count" aria-live="polite">
-            {ui.gallery.count(list.length, useCases.length)}
+            {ui.gallery.count(list.length, listed.length)}
           </span>
           {(q || status !== "all") && (
             <button
@@ -256,7 +256,7 @@ export function Home(_props: { visited: string[] }) {
           </a>
         )}
         <ol className="problem-cards">
-          {useCases
+          {listed
             .filter((m) => m.slug !== tour.slug)
             .map((m, i) => {
               const w = textOf(m.slug);

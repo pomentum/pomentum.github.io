@@ -138,6 +138,8 @@ export interface UseCaseMeta {
   metrics: string[];
   parts: PartId[];
   related: string[];
+  /** a walkthrough beside the problem cards: reached from a link and from How it works, never listed on the home page or in the gallery */
+  aside?: boolean;
   /** the Syrmos screen this use case happens on, when one is published */
   shot?: UiShot;
   /** a walkthrough built from earlier ones: what each step draws, as a source walkthrough's slug and step (content/walkthroughs.ts) */
@@ -166,7 +168,8 @@ export interface UseCaseText {
   steps: StepText[];
   /** a line per part: what it does in this scenario */
   parts: Partial<Record<PartId, string>>;
-  tryIt: { text: string; href?: string; linkText?: string };
+  /** `to`: another walkthrough the reader goes on to, as a second link */
+  tryIt: { text: string; href?: string; linkText?: string; to?: { slug: string; linkText: string } };
   /** why the status badge says what it says, with the source */
   statusNote: string;
   /** facts not found on the Syrmos main branch: TODO(verify) */
