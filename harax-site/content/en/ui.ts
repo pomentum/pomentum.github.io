@@ -129,17 +129,17 @@ export const ui = {
   faq: [
     {
       q: "Who is harax for?",
-      a: "People who run an AI agent for the people of one organisation, who accept that the operator can see their haraxes, and who run a gateway, LiteLLM being the one it is shown with (or harax's own ingress, with its limits). The agent is treated as untrusted. Keeping apart people who would attack each other is not a claim: they share one kernel.",
+      a: "Teams that offer an AI agent to the people of one organisation, through their own gateway. The agent is treated as untrusted. harax does not keep apart people who would attack each other: their haraxes share one kernel, and the operator can see them all.",
     },
     {
       id: "faq-container",
       q: "Why not just a container with no network?",
-      a: "A container with no network cannot call a model, so the agent could do nothing useful. harax gives it exactly one way out: calls to your gateway through a door agent, which adds a key made for that person and passes only four paths by default. It also names the person from their own key at your gateway, builds one pair of containers for each person, and removes it when it is idle or when the canary trips. It is not a stronger boundary than a plain container: both are ordinary Linux containers, so a kernel escape defeats both.",
+      a: "A container with no network cannot call a model, so the agent could do nothing useful. harax gives it one way out: calls to your gateway through a door agent. The door agent adds a key made for that person and passes only four paths by default. harax also builds a separate pair of containers for each person, and removes it when it is idle or when the canary trips. It is not a stronger boundary than a plain container: both are ordinary Linux containers, so a kernel escape defeats both.",
     },
     {
       id: "faq-sandbox",
       q: "Is it a sandbox?",
-      a: "Not in the full sense, and its name says so: a pre-sandbox boundary. The boundary is an ordinary Linux container (runc, the standard container runtime) with its capabilities dropped, not a virtual machine. A flaw in the kernel or in runc that lets a process leave its container defeats a harax. A microVM is the next step: a small virtual machine with a kernel of its own, such as Kata Containers. harax can ask the engine for one for each guest. A whole harax has run in Kata Containers 4.4.0, and in gVisor (a user-space kernel that passes fewer system calls to the host's kernel), with a stub model and passed the live checks. A guest in Kata starts slower: on one laptop, in WSL 2 with nested virtualisation, a bare guest answered in about 2.4 seconds, against 0.6 with the ordinary runtime, and a person's first call took about 8 seconds, against about 6. A guest in a virtual machine cannot find its door agent by name, so the manager gives it its door agent's address. A run with a real model server and a native Linux host are not shown. So neither is a supported setting yet ([the setup and the trial](#/how/runtime)).",
+      a: "Not in the full sense, and its name says so: a pre-sandbox boundary. The boundary is an ordinary Linux container (runc, the standard container runtime) with its capabilities dropped, not a virtual machine. A flaw in the kernel or in runc that lets a process leave its container defeats a harax. For a stronger boundary, harax can ask the engine to run each guest in Kata Containers (a small virtual machine with a kernel of its own) or in gVisor (a user-space kernel). You add the runtime to your engine and set `HARAX_GUEST_RUNTIME`. Kata needs a host with hardware virtualisation and starts a guest more slowly ([the setup](#/how/runtime)).",
     },
     {
       q: "What does a tricked agent gain?",
@@ -148,28 +148,28 @@ export const ui = {
     {
       id: "faq-litellm",
       q: "Does it need LiteLLM?",
-      a: "By default, yes: your own LiteLLM, run as a container on the same Docker engine, with a database. harax does not deploy it. It adds two guardrails to it, and a network. LiteLLM does four jobs here. Its guardrail names who is calling. It holds the `harax-agent` model entry that points at the manager. It makes each harax's task key. It keeps the budgets and the tool-server grants. `up` refuses to start unless LiteLLM has loaded both guardrails. Or no: `up --ingress native` runs harax's own ingress and key broker in its place, and each person gets a key from `harax person add`. That has no A2A, no tool servers, no budgets and no workspace store. It handles one model and works only in per-person mode. It uses plain HTTP on 127.0.0.1 by default. To serve other machines, give it a certificate and a bind address, or put your own TLS proxy in front. It has run only with the scripted model. Or a gateway of your own, with a broker and an ingress that meet harax's contracts (next question).",
+      a: "By default, yes: your own LiteLLM, run as a container on the same Docker engine, with a database. harax does not deploy it. It adds two guardrails and a network to it. LiteLLM names who is calling, holds the `harax-agent` model entry that points at the manager, makes each harax's task key, and keeps the budgets and the tool-server grants. `up` refuses to start unless LiteLLM has loaded both guardrails. Or no: `up --ingress native` runs harax's own ingress and key broker in its place, and each person gets a key from `harax person add`. That has no A2A, no tool servers, no budgets and no workspace store. It handles one model, works only in per-person mode, and uses plain HTTP on 127.0.0.1 by default. To serve other machines, give it a certificate and a bind address, or put your own TLS proxy in front. Or use a gateway of your own (next question).",
     },
     {
       q: "Can another gateway take LiteLLM's place?",
-      a: "Yes, built but not yet tried with a real one. `up --broker external --ingress external` runs harax with a gateway of your own. You bring a broker that meets harax's broker contract and an ingress that signs who is calling. `harax gateway manifest` lists what to set up in the gateway, and `harax check` holds the two contracts. harax cannot check that your gateway serves what you say it does. No `selftest` covers this profile, and `check` skips the checks that need the gateway's administration. It has been run only against harax's own broker as a stand-in, not a gateway of another make. Or harax's own native ingress (`up --ingress native`) takes the entry point, and the native broker (`up --broker native`) replaces only the part that makes keys and forwards model calls, both with the limits above. Only the scripted stub model has run through them live.",
+      a: "Yes. `up --broker external --ingress external` runs harax with a gateway of your own. You bring a broker that meets harax's broker contract and an ingress that signs who is calling. `harax gateway manifest` lists what to set up in the gateway, and `harax check` holds the two contracts. harax cannot check that your gateway serves what you say it does, and `check` skips the checks that need the gateway's administration. It has been run only against harax's own broker as a stand-in, not a gateway of another make.",
     },
     {
       q: "Which LiteLLM versions work, and does it need a paid licence?",
-      a: "The identity guarantees were shown against LiteLLM 1.110.2 only. Other versions are not stated: run `check` against yours before you rely on it. harax's own self-test runs on an unmodified LiteLLM 1.110.2 container with no licence key set, so what that test covers needs no LiteLLM Enterprise licence. LiteLLM's own docs do not say which of the key-level settings harax uses are open source, so check yours.",
+      a: "The identity guarantees were shown against LiteLLM 1.110.2. For another version, run `check` against it before you rely on it. harax's own self-test runs on an unmodified LiteLLM container with no licence key set, so what that test covers needs no LiteLLM Enterprise licence. LiteLLM's own docs do not say which of the key-level settings harax uses are open source, so check yours.",
     },
     {
       q: "What does it run on?",
-      a: "Docker only: Docker Engine 28.0 or newer, Compose 2.24 or newer, linux/amd64 containers. It has been run on Docker Desktop for Windows and, for an earlier version, in CI on Linux, not yet on macOS. Rootless Docker is untested. Only the Docker engine is supported: the manager and the engine proxy speak its API, and Podman and Kubernetes have not been tried. Each harax takes one Docker network, and the default address pools hold about 30.",
+      a: "Docker only: Docker Engine 28.0 or newer, Compose 2.24 or newer, and linux/amd64 containers. One installation is one Docker host with no orchestrator: the manager and the engine proxy speak Docker's API. Each harax takes one Docker network, and the default address pools hold about 30.",
     },
     {
       q: "What does a harax cost in resources?",
-      a: "These are limits, not measurements. A Hermes, OpenCode or Codex guest gets 1 GiB of memory with no swap, 1 CPU and 256 MiB of scratch space, and the small stand-in agent 256 MiB and half a CPU. Each door agent gets 64 MiB. The manager, the engine proxy and the key broker each hold 64 MiB or less. By default a harax is removed after 20 minutes idle.",
+      a: "These are limits, not measurements. A Hermes, OpenCode or Codex guest gets 1 GiB of memory with no swap, 1 CPU and 256 MiB of scratch space, and the small stand-in agent 256 MiB and half a CPU. Each door agent gets 64 MiB. The manager, the engine proxy and the key broker each hold 64 MiB or less. By default a harax is removed after 20 minutes idle, and at most 3 run at once (a setting). Each harax is held to 600 outbound calls an hour.",
     },
     {
-      id: "faq-ready",
-      q: "Is it ready for production?",
-      a: "Not yet. It is early. Its checks pass on Docker Desktop on Windows, for a handful of people. An earlier version also passed on a Linux CI runner; the newest checks have run on Windows only. An installation is one Docker host. By default it runs at most 3 haraxes at once (a setting), tried with a scripted model and the stand-in agent only, and holds each harax to 600 outbound calls an hour. No independent security review has been made, and there is no versioned release yet. The security model lists what it does not protect against, and the operator, the gateway and its database can read every prompt and answer.",
+      id: "faq-see",
+      q: "Who can see what people ask?",
+      a: "The operator, the gateway and its database can read every prompt and answer. harax keeps each person's agent apart from the others and from your systems. It does not keep the operator out. The security model lists everything it does not protect against.",
     },
   ],
 };

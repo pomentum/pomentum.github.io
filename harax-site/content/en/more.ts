@@ -22,7 +22,7 @@ export const summary: { k: string; v: string }[] = [
   },
   {
     k: "Status",
-    v: "Early, and the code is not public yet. Checked on Docker Desktop on Windows with a scripted model; no independent review, no release ([details](#/how/faq-ready)).",
+    v: "Early, and the code is not public yet. Checked on Docker Desktop on Windows with a scripted model; no independent review, no release ([details](#/limits)).",
   },
 ];
 
