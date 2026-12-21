@@ -2,13 +2,13 @@ import type { UseCaseText } from "../types";
 
 export const oneLockedRoom: UseCaseText = {
   title: "An agent that reads the web, in a room with one door",
-  situation: "The agent has no key LiteLLM accepts and no network, only a door agent beside it that passes a short list of calls. (An agent you give outbound hosts gets a tunnel to those names only.)",
+  situation: "The agent has no key the gateway accepts and no network, only a door agent beside it that passes a short list of calls. (An agent you give outbound hosts gets a tunnel to those names only.)",
   team: "Teams that give an agent documents, web pages or tools",
   context:
     "For a team that lets an AI agent read documents, web pages and tool output. Any of them can talk the agent into something its user never asked for. If the agent holds a key and has a network, whoever tricks it can use both.",
   metricLabels: {
     route: "The guest's way to the internet",
-    key: "Keys the guest holds that LiteLLM accepts",
+    key: "Keys the guest holds that the gateway accepts",
     paths: "Paths the guest may call",
   },
   steps: [
@@ -34,7 +34,7 @@ export const oneLockedRoom: UseCaseText = {
       tag: "product",
       title: "The key stays with the door agent",
       body: [
-        "The key LiteLLM accepts lives in the door agent only. When the guest makes a model call, the call goes to the door agent, which adds a key made for that person and sends it on to your LiteLLM, and so to the model server.",
+        "The key your gateway accepts lives in the door agent only. When the guest makes a model call, the call goes to the door agent, which adds a key made for that person and sends it on to your gateway, and so to the model server.",
         "The guest has an API key of its own for talking to its door agent, and a planted canary: neither opens anything at the gateway. The key the door agent adds is made for that one harax, reaches model and tool routes only, and lasts 24 hours (30 days in single mode).",
       ],
       metrics: { key: "none" },

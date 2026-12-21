@@ -24,7 +24,7 @@ export const overview: DiagramDef = {
     { ...outside("listed", "globe", "a listed host", 0, "only if you give one"), side: undefined, dashed: true },
     { id: "native", kind: "pill", x: 222, y: 168, w: 156, h: 26, label: "or: native ingress", dashed: true },
   ],
-  flows: [{ id: "tunnel", kind: "data", pts: [[520, 134], [520, 100], [798, 100]], label: "tunnel", labelAt: 0.75 }, { id: "taskkey", kind: "control", pts: [[430, 330], [392, 330]], msg: "task key" }, F.cgw, F.gwmgr, F.mgrdoor, F.mgrproxy, F.proxydocker, F.doorguest, F.guestdoor, F.doorgw, F.gwmodel, F.guestweb],
+  flows: [{ id: "tunnel", kind: "data", pts: [[520, 134], [520, 100], [798, 100]], label: "tunnel", labelAt: 0.75 }, { id: "taskkey", kind: "control", pts: [[430, 346], [392, 346]], msg: "task key" }, F.cgw, F.gwmgr, F.mgrdoor, F.mgrproxy, F.proxydocker, F.doorguest, F.guestdoor, F.doorgw, F.gwmodel, F.guestweb],
   steps: [
     {
       show: ["alice", "model", "web", "listed", "native", "gateway", "guard", "harax", "door", "guest", "manager", "proxy", "docker", "tunnel", "taskkey", "cgw", "gwmgr", "mgrdoor", "mgrproxy", "proxydocker", "doorguest", "guestdoor", "doorgw", "gwmodel", "guestweb"],

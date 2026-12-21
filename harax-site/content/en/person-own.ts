@@ -24,8 +24,8 @@ export const personOwn: UseCaseText = {
       tag: "product",
       title: "A key says who is calling, and the guard signs it",
       body: [
-        "harax treats each LiteLLM user, or each key that has no user, as one person. Everyone who calls through one key shares one harax, so give each person their own user or key.",
-        "The identity guard, a guardrail harax adds to your LiteLLM, names who is calling from the key, whatever the request claimed. It builds one header from that: the person, the agent and the model, with the time, signed. The manager refuses a call without a valid signature, so a header a caller wrote, a fallback included, is worth nothing. An earlier version believed such headers, an independent evaluation found it, and it was fixed.",
+        "With LiteLLM, harax treats each LiteLLM user, or each key that has no user, as one person. The ingress of a gateway of your own decides who a person is. Everyone who calls through one key shares one harax, so give each person their own user or key.",
+        "The identity guard, a guardrail harax adds to LiteLLM (the ingress of a gateway of your own signs the same header), names who is calling from the key, whatever the request claimed. It builds one header from that: the person, the agent and the model, with the time, signed. The manager refuses a call without a valid signature, so a header a caller wrote, a fallback included, is worth nothing. An earlier version believed such headers, an independent evaluation found it, and it was fixed.",
         "Update the guard and the manager together: a manager that requires the signature, which is the default (`HARAX_CONTEXT_REQUIRED`), refuses a call from a guard that does not sign.",
       ],
       metrics: { who: "the named person" },
@@ -34,7 +34,7 @@ export const personOwn: UseCaseText = {
       tag: "product",
       title: "Their own harax, never shared",
       body: [
-        "People use it as one more model of your LiteLLM, `harax-agent`, with any OpenAI-compatible client. The manager finds Alice's harax, or builds one, and hands the call to its door agent. Bob gets another. Each has its own network, its own key and its own scratch disk, and one person's guest cannot find or reach another's.",
+        "People use it as one more model of your gateway, `harax-agent`, with any OpenAI-compatible client. The manager finds Alice's harax, or builds one, and hands the call to its door agent. Bob gets another. Each has its own network, its own key and its own scratch disk, and one person's guest cannot find or reach another's.",
         "The manager remembers whom each harax is for and refuses another identity (a 409 answer), so two people never share one, even if their names would hash alike. `up --mode single` is the other mode: one harax for everyone, for a person or a group that trusts each other.",
       ],
       metrics: { shared: "nothing", life: "while in use" },

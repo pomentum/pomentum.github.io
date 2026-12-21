@@ -1,6 +1,6 @@
 import type { DFlow, DNode } from "../types";
 
-// The parts every harax diagram shares, so they read alike: people on the left, the gateway (the operator's own LiteLLM, with
+// The parts every harax diagram shares, so they read alike: people on the left, the gateway (the operator's own, LiteLLM as the reference, with
 // harax's guardrails) beside them, one person's harax at the top right (the door agent and the guest on a network with no way
 // out), the manager and the engine proxy under it, and what lies outside on the right. Canvas 960 × 520.
 
@@ -31,8 +31,8 @@ export const outside = (id: string, icon: DNode["icon"], label: string, n: 0 | 1
   sub,
 });
 
-/** The operator's own LiteLLM, with harax's guardrails. */
-export const gateway = (sub = "verifies callers · routes models"): DNode => ({ id: "gateway", kind: "panel", x: 210, y: 30, w: 180, h: 320, label: "your LiteLLM", sub, tone: "protected" });
+/** The operator's own gateway (LiteLLM is the reference), with harax's guardrails. */
+export const gateway = (sub = "e.g. LiteLLM"): DNode => ({ id: "gateway", kind: "panel", x: 210, y: 30, w: 180, h: 320, label: "your gateway", sub, tone: "protected" });
 
 /** The identity guard, a guardrail inside the gateway. */
 export const guard = (): DNode => ({ id: "guard", kind: "pill", x: 222, y: 124, w: 156, h: 26, label: "identity guard" });

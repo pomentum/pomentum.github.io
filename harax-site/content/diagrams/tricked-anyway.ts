@@ -51,7 +51,7 @@ export const trickedAnyway: UseCaseMeta = {
       // 4 a stolen key cannot make keys
       { show: ["thief", "gateway", "p-routes", "steal"], active: ["steal"], blocked: ["steal"], state: { "p-routes": "hi", gateway: "ok" }, sub: { gateway: "403 on keys, users, spend" } },
       // 5 a rate, a life, a budget
-      { show: ["gateway", "p-routes", "p-rate", "p-life", "p-budget"], state: { "p-rate": "hi", "p-life": "hi", "p-budget": "hi" }, sub: { gateway: "enforced by LiteLLM" } },
+      { show: ["gateway", "p-routes", "p-rate", "p-life", "p-budget"], state: { "p-rate": "hi", "p-life": "hi", "p-budget": "hi" }, sub: { gateway: "enforced by the gateway" } },
     ],
   },
 };

@@ -61,7 +61,7 @@ export const trickedAnyway: UseCaseText = {
   parts: {
     canary: "Bait that shuts the door when it leaves, and gets that harax replaced.",
     door: "Looks at every call, shuts on the canary, and holds the task key.",
-    taskkey: "A key made for one harax, limited to model and tool routes, a rate, a life and a budget that LiteLLM enforces.",
+    taskkey: "A key made for one harax, limited to model and tool routes, a rate, a life and a budget that the gateway enforces.",
   },
   tryIt: {
     text: "`selftest` trips the canary on purpose, in a throw-away installation of its own, and shows the door shut and the harax replaced. `check --canary` does the same on your running installation, and removes its haraxes. The operations guide also lists what a task key can spend.",

@@ -153,7 +153,7 @@ export function Gallery({ visited }: { visited: string[] }) {
       <p className="status-help">
         {STATUSES.map((s) => (
           <span key={s}>
-            <Badge status={s} /> {ui.statusHelp[s]}
+            <Badge status={s} /> {ui.statusShort[s]}
           </span>
         ))}
       </p>

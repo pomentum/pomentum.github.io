@@ -9,6 +9,7 @@ import { Diagram } from "./Diagram";
 import { StageScroll } from "./StageScroll";
 import { Legend } from "./Legend";
 import { ViewSwitch } from "./ViewSwitch";
+import { More } from "./More";
 
 function SeeIn({ slugs }: { slugs: readonly string[] }) {
   const i18n = useI18n();
@@ -71,6 +72,8 @@ export function HowItWorks() {
           </li>
         ))}
       </ul>
+      <More.GlanceRest title={ui.how.rest} />
+      <More.LimitsAll title={ui.how.limitsAll} />
       <h2 className="section-title" id="part-faq" tabIndex={-1}>
         {ui.how.faq}
       </h2>

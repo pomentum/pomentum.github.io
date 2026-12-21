@@ -532,7 +532,9 @@ section:focus, figure:focus, .faq > div:focus, #part-faq:focus { outline: none; 
 .glance { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 4px; background: var(--panel); overflow: hidden; }
 /* the lines between the cells, as shadows, so a short last row leaves no grey gap */
 .glance > div { padding: 14px 16px; box-shadow: 1px 0 0 var(--line), 0 1px 0 var(--line); }
+.glance.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 900px) { .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .glance.pair { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .glance { grid-template-columns: 1fr; } }
 .glance dt { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); margin: 0 0 6px; font-weight: 500; }
 .glance dd { margin: 0; color: var(--ink); }
@@ -576,10 +578,8 @@ section:focus, figure:focus, .faq > div:focus, #part-faq:focus { outline: none; 
 :root { --display: "Archivo", "Segoe UI", system-ui, sans-serif; }
 body {
   background-image:
-    radial-gradient(64rem 30rem at 88% -8%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%),
-    linear-gradient(var(--dot) 1px, transparent 1px),
-    linear-gradient(90deg, var(--dot) 1px, transparent 1px);
-  background-size: auto, 56px 56px, 56px 56px;
+    radial-gradient(64rem 30rem at 88% -8%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%);
+  background-size: auto;
 }
 /* two soft lights that drift behind the page */
 body::before, body::after { content: ""; position: fixed; z-index: -1; width: 46rem; height: 46rem; border-radius: 50%; filter: blur(90px); opacity: 0.5; pointer-events: none; }

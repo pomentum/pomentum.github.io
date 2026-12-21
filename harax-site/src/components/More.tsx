@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { glossary } from "../../content/en/ui";
-import { docs, docsHeld, glance, limits, sections, start, summary } from "../../content/en/more";
+import { docs, docsHeld, glance, glanceRest, limits, limitsMain, sections, start, summary } from "../../content/en/more";
 import { href } from "../router";
 import { OutLink, PUBLIC } from "./OutLink";
 import { prose } from "./Terms";
@@ -57,14 +57,19 @@ function Limits() {
   return (
     <section id="limits" tabIndex={-1} aria-labelledby="limits-title">
       <Head id="limits" {...sections.limits} />
-      <dl className="glance">
-        {limits.map((r) => (
+      <dl className="glance pair">
+        {limitsMain.map((r) => (
           <div key={r.k}>
             <dt>{r.k}</dt>
             <dd>{plain(r.v)}</dd>
           </div>
         ))}
       </dl>
+      <p className="more-faq">
+        <a href={href.how("limits")}>
+          All {limits.length} limits: How it works →
+        </a>
+      </p>
     </section>
   );
 }
@@ -139,4 +144,42 @@ function Rest() {
   );
 }
 
-export const More = { Glance, Rest };
+/** The rows of At a glance that are not on the landing page, for How it works. */
+function GlanceRest({ title }: { title: string }) {
+  return (
+    <>
+      <h2 className="section-title" id="part-rest" tabIndex={-1}>
+        {title}
+      </h2>
+      <dl className="glance">
+        {glanceRest.map((r) => (
+          <div key={r.k}>
+            <dt>{r.k}</dt>
+            <dd>{plain(r.v)}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+/** Every limit, for How it works. */
+function LimitsAll({ title }: { title: string }) {
+  return (
+    <>
+      <h2 className="section-title" id="part-limits" tabIndex={-1}>
+        {title}
+      </h2>
+      <dl className="glance">
+        {limits.map((r) => (
+          <div key={r.k}>
+            <dt>{r.k}</dt>
+            <dd>{plain(r.v)}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+export const More = { Glance, Rest, GlanceRest, LimitsAll };
