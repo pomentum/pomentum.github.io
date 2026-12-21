@@ -76,7 +76,7 @@ export const limitsMain: { k: string; v: string }[] = [
 ];
 
 export const start = {
-  lead: "Not runnable yet: the code is not public, and these are the steps it will have. It needs Docker Engine 28.0 or newer with Compose v2.24 or newer, linux/amd64 containers, and Go 1.22 or newer. The first run needs no model (a scripted stub stands in), but your gateway connected, or the native ingress. It has run on Docker Desktop on Windows, not yet on macOS.",
+  lead: "These are the steps, for when the code is public. You need Docker Engine 28.0 or newer with Compose v2.24 or newer, linux/amd64 containers, and Go 1.22 or newer. The first run needs no model, because a scripted stub stands in, but it does need your gateway, or harax's own ingress.",
   commands: `# 0. Build the command line tool, once, in the checkout
 go build ./operator/cmd/harax
 
