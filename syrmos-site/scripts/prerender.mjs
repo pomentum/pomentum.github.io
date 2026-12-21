@@ -303,6 +303,7 @@ ${useCases.map(line).join("\n")}
 
 - [Pomentum](${SITE}/): the organisation's page and its projects.
 - [graphos](${SITE}/graphos/): a multi-tenant property-graph service, PostgreSQL and Apache AGE behind a typed HTTP API.
+- [harax](${SITE}/harax/): a locked-down pair of containers for each person's AI agent.
 `,
   );
 }
