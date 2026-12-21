@@ -121,7 +121,7 @@ header.top:not(.hero) .entry{margin:0 0 22px}
 h2{font-family:var(--display); font-weight:900; text-transform:uppercase; font-size:clamp(1.9rem,4.4vw,3rem); line-height:.95; letter-spacing:-.015em; margin:96px 0 28px; max-width:18ch}
 h2[data-label]::before{content:attr(data-label); display:block; font:500 12px/1 var(--mono); letter-spacing:.16em; color:var(--ink-soft); margin-bottom:18px}
 .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:0; border-top:1px solid var(--rule); border-left:1px solid var(--rule)}
-.card{position:relative; background:var(--ground); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:28px 26px 24px; transition:background .25s}
+.card{display:flex; flex-direction:column; position:relative; background:var(--ground); border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); padding:28px 26px 24px; transition:background .25s}
 .card::before{content:""; position:absolute; left:0; top:0; height:2px; width:0; background:var(--accent); transition:width .4s ease}
 .card:hover{background:var(--surface)}
 .card:hover::before{width:100%}
@@ -151,7 +151,7 @@ h2[data-label]::before{content:attr(data-label); display:block; font:500 12px/1 
 .muted{color:var(--ink-soft); font-size:14.5px}
 .facts{list-style:none; padding:0; margin:14px 0 0; display:flex; flex-wrap:wrap; gap:6px}
 .facts li{font-family:var(--mono); font-size:12px; background:transparent; color:var(--ink-soft); border:1px solid var(--rule); padding:3px 8px}
-.links{margin-top:16px !important; display:flex; flex-wrap:wrap; gap:8px 18px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+.links{margin-top:auto !important; padding-top:16px; display:flex; flex-wrap:wrap; gap:8px 18px; font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase}
 .links a{text-decoration:none; white-space:nowrap}
 .links a::after{content:" →"; opacity:.6; transition:margin .2s, opacity .2s}
 .links a:hover::after{margin-left:4px; opacity:1}
