@@ -160,7 +160,7 @@ export const ui = {
     },
     {
       q: "What does it run on?",
-      a: "Docker only: Docker Engine 28.0 or newer, Compose 2.24 or newer, and linux/amd64 containers. One installation is one Docker host with no orchestrator: the manager and the engine proxy speak Docker's API. Each harax takes one Docker network, and the default address pools hold about 30.",
+      a: "Docker by default: Docker Engine 28.0 or newer, Compose 2.24 or newer, and linux/amd64 containers. One installation is then one Docker host. Each harax takes one Docker network, and the default address pools hold about 30. Or Kubernetes: the manager runs each person's harax as a door pod and a guest pod, with network policies that let the guest send to its door pod and nothing else, and every pod hardened. A Helm chart installs the manager with harax's own broker and ingress. It has run on one local single-node cluster. A runtime class such as gVisor or Kata Containers, other network plug-ins and several nodes have not been tried, and there is no chart for LiteLLM or another gateway yet.",
     },
     {
       q: "What does a harax cost in resources?",
