@@ -123,7 +123,7 @@ export const ui = {
   footer: {
     source: "Source",
     pomentum: "Pomentum",
-    note: "harax is early software: read what it does not protect against before you rely on it. LiteLLM and Docker are other projects' software, not affiliated with harax.",
+    note: "Read what harax does not protect against before you rely on it. LiteLLM and Docker are other projects' software, not affiliated with harax.",
   },
   // each answer as harax's own documents give it
   faq: [

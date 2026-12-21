@@ -31,7 +31,7 @@ const bodyOf = (name) => {
 const others = ["graphos", "harax"].map(bodyOf).join("\n\n");
 const at = syrmos.indexOf("\n## Pomentum");
 if (at < 0) throw new Error("site-index: llms.txt is not in the shape expected");
-writeFileSync(join(site, "llms.txt"), `${syrmos.slice(0, at).trimEnd()}\n\n${others}\n${syrmos.slice(at)}`);
+writeFileSync(join(site, "llms.txt"), `${syrmos.slice(0, at).trimEnd()}\n\n${others}\n${syrmos.slice(at)}`.replace(/\n{3,}/g, "\n\n"));
 
 for (const p of PROJECTS) for (const f of ["sitemap.xml", "llms.txt"]) rmSync(join(site, p, f));
 console.log(`site-index: ${urls.length} addresses in sitemap.xml; llms.txt for ${PROJECTS.join(" and ")}`);

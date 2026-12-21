@@ -282,7 +282,8 @@ write(
     `# Pomentum
 
 > Pomentum is an open-source hub. We explore ideas and turn them into real solutions. Its projects: Syrmos, which hosts
-> Node-RED for many tenants with every change governed, and graphos, a multi-tenant property-graph service.
+> Node-RED for many tenants with every change governed, graphos, a multi-tenant property-graph service, and harax, which gives
+> each person's AI agent a locked-down pair of containers.
 
 Syrmos in plain words: ${ui.hero.title} ${ui.hero.plain}
 
