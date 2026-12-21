@@ -39,8 +39,6 @@ body{
   margin:0; padding:0 16px 64px; color:var(--ink); font-family:var(--body); font-size:16.5px; line-height:1.6;
   background:
     radial-gradient(64rem 30rem at 88% -8%, color-mix(in srgb,var(--accent) 17%, transparent), transparent 70%),
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/56px 56px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/56px 56px,
     var(--ground);
 }
 /* two soft lights that drift behind the page */

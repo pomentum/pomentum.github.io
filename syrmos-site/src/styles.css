@@ -641,10 +641,8 @@ figcaption.lines { white-space: normal; }
 :root { --display: "Archivo", "Segoe UI", system-ui, sans-serif; }
 body {
   background-image:
-    radial-gradient(64rem 30rem at 88% -8%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%),
-    linear-gradient(var(--dot) 1px, transparent 1px),
-    linear-gradient(90deg, var(--dot) 1px, transparent 1px);
-  background-size: auto, 56px 56px, 56px 56px;
+    radial-gradient(64rem 30rem at 88% -8%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 70%);
+  background-size: auto;
 }
 /* two soft lights that drift behind the page */
 body::before, body::after { content: ""; position: fixed; z-index: -1; width: 46rem; height: 46rem; border-radius: 50%; filter: blur(90px); opacity: 0.5; pointer-events: none; }
