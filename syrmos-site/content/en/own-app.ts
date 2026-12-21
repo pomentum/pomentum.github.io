@@ -45,7 +45,7 @@ export const ownApp: UseCaseText = {
     },
     {
       tag: "syrmos",
-      title: "A write is refused",
+      title: "A write must ask first",
       body: [
         "A driver that writes must ask first, and the SDK passes the question to what the app says was given. A read-only gift says no, so the write is turned back. The example's driver only reads, so the check is the driver's to make. An inbox the app never named is refused with a clear message, and the driver never hears the call.",
       ],
