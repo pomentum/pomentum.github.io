@@ -29,7 +29,7 @@ export const summary: { k: string; v: string }[] = [
 export const glance: { k: string; v: string }[] = [
   { k: "What it makes", v: "For each person, a guest (the agent) and a door agent on a network with no way out" },
   { k: "Calls", v: "Any OpenAI-compatible client, as the model `harax-agent`, or an A2A (Agent2Agent) agent" },
-  { k: "Agents", v: "Hermes Agent by default; the coding agents OpenCode and Codex, or a small stand-in, in its place; your own with one entry in `harax.yaml`" },
+  { k: "Agents", v: "Any agent you can run in a container: one entry in `harax.yaml` gives its image, its limits and the model API it calls (chat completions, or the Messages or Responses APIs, which harax translates)" },
   { k: "Needs", v: "Docker Engine 28.0+ with Compose v2.24+, Go to build the command line tool, and a gateway: LiteLLM is the reference, or harax's own ingress ([in full](#/how/rest))" },
   { k: "Boundary", v: "An ordinary Linux container (runc), not a virtual machine. A microVM runtime (Kata Containers) and gVisor have run with a stub model only" },
   { k: "Configuration", v: "One `harax.yaml`: agents, limits and most settings. The environment wins. `harax apply` puts live changes in force, `harax up` the rest" },

@@ -123,7 +123,7 @@ export const ui = {
   footer: {
     source: "Source",
     pomentum: "Pomentum",
-    note: "harax is early software: read what it does not protect against before you rely on it. LiteLLM, Hermes Agent and Docker are other projects' software, not affiliated with harax.",
+    note: "harax is early software: read what it does not protect against before you rely on it. LiteLLM and Docker are other projects' software, not affiliated with harax.",
   },
   // each answer as harax's own documents give it
   faq: [
@@ -164,7 +164,7 @@ export const ui = {
     },
     {
       q: "What does a harax cost in resources?",
-      a: "These are limits, not measurements. A Hermes, OpenCode or Codex guest gets 1 GiB of memory with no swap, 1 CPU and 256 MiB of scratch space, and the small stand-in agent 256 MiB and half a CPU. Each door agent gets 64 MiB. The manager, the engine proxy and the key broker each hold 64 MiB or less. By default a harax is removed after 20 minutes idle, and at most 3 run at once (a setting). Each harax is held to 600 outbound calls an hour.",
+      a: "These are limits, not measurements. By default an agent's guest gets 1 GiB of memory with no swap, 1 CPU and 256 MiB of scratch space, and each agent's entry in `harax.yaml` can change them. Each door agent gets 64 MiB. The manager, the engine proxy and the key broker each hold 64 MiB or less. By default a harax is removed after 20 minutes idle, and at most 3 run at once (a setting). Each harax is held to 600 outbound calls an hour.",
     },
     {
       id: "faq-see",
