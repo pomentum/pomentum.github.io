@@ -82,5 +82,5 @@ export const customersApart: UseCaseText = {
     text: "The probes are in the Syrmos repository: one test runs them against an installation, and the cell contract lists which probes each kind of installation has passed.",
   },
   statusNote:
-    "Shown: the cell contract records 53 of 53 isolation probes passing on the installation's layout (run against the development setup on 2026-11-01), and on the Docker Compose target 21 of 21 network probes and 9 of 9 probes that a cell can't crowd its neighbours. All measured on one Docker host; a spur, or cells run without containers, have no such probes yet. The sizes drawn are the smallest, the default and the largest a cell may have; the probes don't depend on them.",
+    "Shown: the cell contract records 53 of 53 isolation probes passing on the installation's layout (run against the development setup), and on the Docker Compose target 21 of 21 network probes and 9 of 9 probes that a cell can't crowd its neighbours. All measured on one Docker host; a spur, or cells run without containers, have no such probes yet. The sizes drawn are the smallest, the default and the largest a cell may have; the probes don't depend on them.",
 };

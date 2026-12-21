@@ -53,7 +53,7 @@ export const personOwn: UseCaseText = {
       title: "No wait for the first call",
       body: [
         "Without spares, a person's first call waits while the manager builds a network, a door agent and a guest. The manager can keep spares built ahead, one by default (`HARAX_WARM_POOL`). A spare holds no key and no person, so it cannot call the model. On a first call the manager gives one to the person, once, and the door agent then holds their key in memory.",
-        "On one desktop with a scripted model (2026-12-06), a first call took about 9.5 seconds with Hermes and 3.7 with a spare ready, and about 6.7 seconds with the small stand-in and 0.6 with a spare. The later Go version of the stand-in and of Hermes's start program has not been measured again.",
+        "On one desktop with a scripted model, a first call took about 9.5 seconds with Hermes and 3.7 with a spare ready, and about 6.7 seconds with the small stand-in and 0.6 with a spare. The later Go version of the stand-in and of Hermes's start program has not been measured again.",
       ],
     },
   ],

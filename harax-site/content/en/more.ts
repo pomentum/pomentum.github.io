@@ -31,7 +31,7 @@ export const glance: { k: string; v: string }[] = [
   { k: "Calls", v: "Any OpenAI-compatible client, as the model `harax-agent`, or an A2A (Agent2Agent) agent" },
   { k: "Agents", v: "Hermes Agent by default; the coding agents OpenCode and Codex, or a small stand-in, in its place; your own with one entry in `harax.yaml`" },
   { k: "Needs", v: "Docker Engine 28.0+ with Compose v2.24+, Go to build the command line tool, and a gateway: LiteLLM is the reference, or harax's own ingress ([in full](#/how/rest))" },
-  { k: "Boundary", v: "An ordinary Linux container (runc), not a virtual machine. A microVM runtime (Kata Containers) has run with a stub model only" },
+  { k: "Boundary", v: "An ordinary Linux container (runc), not a virtual machine. A microVM runtime (Kata Containers) and gVisor have run with a stub model only" },
   { k: "Configuration", v: "One `harax.yaml`: agents, limits and most settings. The environment wins. `harax apply` puts live changes in force, `harax up` the rest" },
 ];
 

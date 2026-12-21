@@ -71,5 +71,5 @@ export const nothingLost: UseCaseText = {
     text: "The failed batch runs as a trial against a real bus and a real cell; the trials list says how. For rows from a database, build the automation in a test copy.",
   },
   statusNote:
-    "Shown: a trial against a real bus and cell (23 checks, passed on 2026-10-26) fails a batch with no total, lists it as set aside, deploys the fix, sends the batch again and sees it published on the fixed version, with the resend on the record. Target: reading a database's new rows is built and tested through a real bus, and a trial shows a stopped cell losing nothing, with records from message brokers. An automation from a database to files has not been shown end to end.",
+    "Shown: a trial against a real bus and cell (23 checks, passed) fails a batch with no total, lists it as set aside, deploys the fix, sends the batch again and sees it published on the fixed version, with the resend on the record. Target: reading a database's new rows is built and tested through a real bus, and a trial shows a stopped cell losing nothing, with records from message brokers. An automation from a database to files has not been shown end to end.",
 };

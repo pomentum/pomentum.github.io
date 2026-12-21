@@ -65,5 +65,5 @@ export const leaveAnytime: UseCaseText = {
     linkText: "Read it without graphos",
   },
   statusNote:
-    "Measured, by hand: the guide records the run on 2026-10-15, on AGE 1.8.0 and PostgreSQL 18.6, with matching checksums and the loader's time and memory. The loader itself has no automated test; exporting and importing within graphos does. The tenant drawn is an example.",
+    "Measured, by hand: the guide records the run on AGE 1.8.0 and PostgreSQL 18.6, with matching checksums and the loader's time and memory. The loader itself has no automated test; exporting and importing within graphos does. The tenant drawn is an example.",
 };
