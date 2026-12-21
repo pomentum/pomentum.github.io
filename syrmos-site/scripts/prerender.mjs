@@ -21,7 +21,7 @@ const REPO_PUBLIC = false; // as PUBLIC in src/components/OutLink.tsx
 
 // the content, loaded as the app loads it
 const vite = await createServer({ root: ROOT, logLevel: "error", server: { middlewareMode: true }, appType: "custom" });
-const { useCases, listed, textEn, ideas, otherParts, redirects } = await vite.ssrLoadModule("/content/index.ts");
+const { useCases, textEn, ideas, otherParts, redirects } = await vite.ssrLoadModule("/content/index.ts");
 const { statusesOf, sceneAt } = await vite.ssrLoadModule("/content/walkthroughs.ts");
 const { ui, partText, shots } = await vite.ssrLoadModule("/content/en/ui.ts");
 const { tour, slugOf, problemWords, cardOf } = await vite.ssrLoadModule("/content/en/problems.ts");
@@ -183,7 +183,7 @@ ${related}
 // the list of them
 {
   // one list, in the order to learn Syrmos (content/index.ts)
-  const groups = `<h2 class="eyebrow">${esc(ui.gallery.lede)}</h2>\n<ol class="static-list">\n${listed
+  const groups = `<h2 class="eyebrow">${esc(ui.gallery.lede)}</h2>\n<ol class="static-list">\n${useCases
     .map(
       (m, i) =>
         `<li><h3>${i + 1}. <a href="${m.slug}/">${esc(textEn[m.slug].title)}</a> ${cardStatus(m)}</h3><p>${esc(cardOf(m.slug) ?? textEn[m.slug].situation)}</p></li>`,

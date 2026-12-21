@@ -57,7 +57,7 @@ workflow (`.github/workflows/pages.yml`) builds on every push to `main`; the sit
 - **Syrmos's walkthroughs:** eight, one per problem a reader has (`syrmos-site/content/walkthroughs.ts`), each step drawn from an
   earlier walkthrough's checked diagram and showing the status of what shows it, never a better one. A ninth, `own-app` ("Build your
   own app on it", on the Go SDK), stands beside them (`aside` in `content/index.ts`): it has a diagram of its own, is not a card on
-  the home page or in the gallery, and is reached from the spur walkthrough's "Try it" and from the spur part in How it works. The earlier walkthroughs'
+  the home page (the gallery lists it), and is reached from the spur walkthrough's "Try it" and from the spur part in How it works. The earlier walkthroughs'
   addresses redirect to the step that holds them (`redirects` in `syrmos-site/content/index.ts`); an address with none opens the
   site's 404 page.
 - **What the use cases may say:** facts only from the project's `main` branch. Each use case carries a status (Shown, Target,

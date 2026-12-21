@@ -138,7 +138,7 @@ export interface UseCaseMeta {
   metrics: string[];
   parts: PartId[];
   related: string[];
-  /** a walkthrough beside the problem cards: reached from a link and from How it works, never listed on the home page or in the gallery */
+  /** a walkthrough beside the problem cards: reached from a link and from How it works, and listed in the gallery, but not a problem card on the home page */
   aside?: boolean;
   /** the Syrmos screen this use case happens on, when one is published */
   shot?: UiShot;

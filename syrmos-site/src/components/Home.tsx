@@ -62,7 +62,7 @@ export function Gallery({ visited }: { visited: string[] }) {
 
   const list = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return listed.filter((m) => {
+    return useCases.filter((m) => {
       if (status !== "all" && !statusesOf(m, i18n.text(m.slug)?.t).includes(status)) return false;
       if (!words.length) return true;
       const t = i18n.text(m.slug)?.t;
@@ -120,7 +120,7 @@ export function Gallery({ visited }: { visited: string[] }) {
             )}
           </div>
           <span className="filter-count" id="filter-count" aria-live="polite">
-            {ui.gallery.count(list.length, listed.length)}
+            {ui.gallery.count(list.length, useCases.length)}
           </span>
           {(q || status !== "all") && (
             <button

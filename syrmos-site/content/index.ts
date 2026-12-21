@@ -18,7 +18,7 @@ import { ownApp as ownAppEn } from "./en/own-app";
 /** The walkthroughs. The last one is `aside`: not a reader's problem, reached from the spur walkthrough and from How it works. */
 export const useCases: UseCaseMeta[] = [coldRoom, customersApart, changeSafely, nothingLost, personDecides, connectServices, aiHelps, besideTheMachines, { ...ownApp, aside: true }];
 
-/** The walkthroughs the home page and the gallery list: every one but those beside them. */
+/** The walkthroughs the home page's problem cards list: every one but those beside them (the gallery lists all). */
 export const listed: UseCaseMeta[] = useCases.filter((m) => !m.aside);
 
 export const textEn: Record<string, UseCaseText> = {
