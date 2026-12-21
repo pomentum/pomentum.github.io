@@ -32,7 +32,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const held = (href) => !REPO_PUBLIC && href.startsWith(REPO);
-/** The app's own address #/how/faq-licence, as a plain page's: how/#faq-licence; `up` leads to /harax/. */
+/** The app's own address #/how/faq-ready, as a plain page's: how/#faq-ready; `up` leads to /harax/. */
 const local = (hash, up) => {
   const m = /^#\/how\/(faq[\w-]*)$/.exec(hash);
   if (m) return `${up}how/#${m[1]}`;

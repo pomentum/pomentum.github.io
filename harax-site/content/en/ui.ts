@@ -122,8 +122,6 @@ export const ui = {
   },
   footer: {
     source: "Source",
-    licence: "Licence",
-    notice: "Notice",
     pomentum: "Pomentum",
     note: "harax is early software: read what it does not protect against before you rely on it. LiteLLM, Hermes Agent and Docker are other projects' software, not affiliated with harax.",
   },
@@ -172,11 +170,6 @@ export const ui = {
       id: "faq-ready",
       q: "Is it ready for production?",
       a: "Not yet. It is early. Its checks pass on Docker Desktop on Windows, for a handful of people. An earlier version also passed on a Linux CI runner; the newest checks have run on Windows only. An installation is one Docker host. By default it runs at most 3 haraxes at once (a setting), tried with a scripted model and the stand-in agent only, and holds each harax to 600 outbound calls an hour. No independent security review has been made, and there is no versioned release yet. The security model lists what it does not protect against, and the operator, the gateway and its database can read every prompt and answer.",
-    },
-    {
-      id: "faq-licence",
-      q: "What is the licence?",
-      a: "MIT. The software harax uses stays under its own licences.",
     },
   ],
 };

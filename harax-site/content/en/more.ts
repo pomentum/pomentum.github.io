@@ -45,7 +45,6 @@ export const glanceRest: { k: string; v: string }[] = [
   { k: "Outbound hosts", v: "An agent can be given a list of hosts it may reach: a tunnel through its door agent, to those names only. The guest itself still has no route" },
   { k: "Tool approval", v: "A tool you name can be held by the door agent until someone says yes. The operator answers today, from the command line; this is partly built, and works only for tools served through your gateway" },
   { k: "Configuration, in full", v: "In `harax.yaml` (per-person mode): each agent's image and limits, the model server and the name of the variable that holds its key, and a `settings:` block for most settings that are not secrets (not the ceilings, the pool and limits, or those read before the file). The environment and `.env` win over the file. `harax apply` also puts a changed agent list in force. A live setting takes effect with `harax apply`, no restart; the others need `harax up`. `harax settings` shows each value, its class and where it came from" },
-  { k: "Licence", v: "MIT" },
 ];
 
 export const limits: { k: string; v: string }[] = [
