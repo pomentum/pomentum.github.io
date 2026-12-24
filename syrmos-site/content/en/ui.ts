@@ -231,7 +231,7 @@ export type Ui = typeof ui;
 export const shots: Record<UiShot, { alt: string; caption: string; w: number; h: number }> = {
   demo: { w: 1200, h: 750, alt: "The Syrmos web UI, recorded", caption: "Half a minute in Syrmos: the demo's cold room pipeline from an edit to a promotion waiting for review." },
   editor: { w: 1440, h: 900, alt: "The Syrmos editor", caption: "The editor: a pipeline with a step selected in its guided panel. A deploy is checked before it is stored." },
-  run: { w: 1440, h: 900, alt: "A run traced on a timeline", caption: "The demo order pipeline's run, traced step by step on a timeline. A step whose node never reports that it is done, like Node-RED's switch, is flagged with an inferred end." },
+  run: { w: 1440, h: 900, alt: "A run traced on a timeline", caption: "The demo order pipeline's run, traced step by step on a timeline, each step with the time it took." },
   pipelines: { w: 1440, h: 900, alt: "The tenant's pipelines", caption: "The tenant's pipelines, the cells that run each, and whether each copy is the same." },
   connections: { w: 1440, h: 900, alt: "The Connections area", caption: "One Connections area: where each connection calls and how. A secret is set once; only its name and version are shown again." },
   registry: { w: 1440, h: 900, alt: "The registry", caption: "The registry: connectors as versioned items, each with its state and where it is used." },
